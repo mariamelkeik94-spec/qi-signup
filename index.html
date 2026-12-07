@@ -102,8 +102,28 @@ input{font:inherit;font-size:16px;width:100%;min-height:44px;padding:8px 12px;bo
 .err{color:var(--coral);font-size:14px;font-weight:600;margin:0}
 </style>
 <main class="band">
-  <p class="note"><span id="status">Loading live sign-ups…</span><span id="total"></span></p>
+  <style>
+  .tabs{display:flex;gap:6px;margin:0 0 18px;border-bottom:2px solid var(--line);overflow-x:auto}
+  .tabs button{flex:none;background:none;border-radius:10px 10px 0 0;color:var(--soft);font-size:16px;padding:0 16px;margin-bottom:-2px;border-bottom:3px solid transparent}
+  .tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:#0093c8}
+  .tabs .c{display:inline-block;min-width:24px;padding:1px 7px;margin-left:6px;border-radius:99px;background:var(--line);color:var(--ink);font-size:13px}
+  .past{border-top-color:#787762}
+  .past .yr{font-size:13px;font-weight:600;color:var(--soft)}
+  .past h3{font-size:13px;font-weight:700;color:var(--soft);margin:4px 0 2px}
+  .past .outcome{margin:0;font-size:15px}
+  .past ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+  .past li{background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:3px 12px;font-size:14px}
+  .past .row{margin-top:auto}
+  .grid[hidden],.roster[hidden],.note[hidden]{display:none}
+  </style>
+  <nav class="tabs" role="tablist" aria-label="Projects">
+    <button role="tab" id="tabCur" data-tab="current" aria-selected="true">Current projects<span class="c" id="nCur">–</span></button>
+    <button role="tab" id="tabPast" data-tab="past" aria-selected="false">Past projects<span class="c" id="nPast">–</span></button>
+  </nav>
+  <p class="note" id="curNote"><span id="status">Loading live sign-ups…</span><span id="total"></span></p>
   <div class="grid" id="grid"></div>
+  <p class="note" id="pastNote" hidden><span>Completed QI projects and the residents who worked on them.</span></p>
+  <div class="grid" id="pastGrid" hidden></div>
   <div id="dlg"></div>
 </main>
 
@@ -126,7 +146,7 @@ td.e{color:var(--soft)}
 .none{color:var(--soft);font-style:italic;font-size:14px;margin:4px 0 0}
 #rmsg{font-size:14px;color:var(--soft);margin:10px 0 0;min-height:1.2em}
 </style>
-<section class="band roster">
+<section class="band roster" id="rosterSec">
   <div class="rcard">
     <div class="rh">
       <h2>Sign-up list</h2>
@@ -149,7 +169,7 @@ td.e{color:var(--soft)}
 <footer class="band foot"><span id="orgState"></span><button class="lnk" id="orgBtn">Organizer sign-in</button></footer>
 
 <script type="module">
-// ============ SETUP STEP: paste your Firebase web app config here ============
+// ============ Firebase web app config (project: qi-project-sign-up) ============
 const firebaseConfig = {
   apiKey: "AIzaSyB_LT0sJGc361aCIoGR7pVRNxm9GHscJdQ",
   authDomain: "qi-project-sign-up.firebaseapp.com",
@@ -162,7 +182,7 @@ const firebaseConfig = {
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, onAuthStateChanged, signInAnonymously, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, collection, doc, onSnapshot, runTransaction, serverTimestamp, writeBatch, getDoc, setDoc, deleteDoc, Timestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, collection, doc, onSnapshot, runTransaction, serverTimestamp, writeBatch, getDoc, setDoc, updateDoc, deleteDoc, Timestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 // Starting data, loaded once by an organizer with the "Load starting data" button.
 const START_PROJECTS = [
@@ -182,7 +202,9 @@ const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 const PRE = Date.UTC(2026, 0, 1); // pre-assigned residents get times before this
 
 let fs = null, auth = null, uid = null, isAnon = true, editor = false, live = false, projLoaded = false;
-let PROJECTS = [], signups = [], emails = {};
+let PROJECTS = [], PAST = [], signups = [], emails = {};   // PROJECTS = current (active) projects only
+let tab = location.hash === "#past" ? "past" : "current", archId = null;
+const academicYear = () => { const d = new Date(), y = d.getFullYear(); return d.getMonth() >= 6 ? `${y}–${y + 1}` : `${y - 1}–${y}`; };
 let openForm = null, addOpen = false, editId = null, loginOpen = false, busy = false, errMsg = {};
 let unsubAdmin = null, unsubContacts = null;
 let saved = {}; try { saved = JSON.parse(localStorage.getItem("qi-me") || "{}") || {}; } catch (e) {}
@@ -213,7 +235,7 @@ function render() {
     else act = `<button class="go" data-open="${p.id}">Sign up</button>`;
     const leftCls = p.closed || left === 0 ? "full" : left === 1 ? "last" : "";
     return `<article class="sheet${isMine ? " mine" : ""}">
-      <div class="top"><div><div class="num">Project ${i+1}${editor && !people.length ? ` · <button class="lnk" data-delp="${esc(p.id)}">Delete project</button>` : ""}</div><h2>${esc(p.title)}</h2></div>
+      <div class="top"><div><div class="num">Project ${i+1}${editor ? ` · <button class="lnk" data-arch="${esc(p.id)}">Move to past</button>` : ""}${editor && !people.length ? ` · <button class="lnk" data-delp="${esc(p.id)}">Delete</button>` : ""}</div><h2>${esc(p.title)}</h2></div>
         <div class="left ${leftCls}">${left}<small>${left === 1 ? "spot left" : "spots left"}</small></div></div>
       ${p.desc ? `<p class="desc">${esc(p.desc)}</p>` : ""}
       <ol>${rows.join("")}</ol>
@@ -221,8 +243,21 @@ function render() {
     </article>`;
   }).join("")
     + (editor ? `<article class="sheet addcard"><button class="addbtn" data-add="1"><span>+</span>Add a project<small>Only organizers see this</small></button></article>` : "")
-    + (editor && projLoaded && !PROJECTS.length ? `<article class="sheet addcard"><button class="addbtn" data-seed="1"><span>⟳</span>Load starting data<small>Adds the 6 projects and 7 current residents</small></button></article>` : "")
+    + (editor && projLoaded && !PROJECTS.length && !PAST.length ? `<article class="sheet addcard"><button class="addbtn" data-seed="1"><span>⟳</span>Load starting data<small>Adds the 6 projects and 7 current residents</small></button></article>` : "")
     + (projLoaded && !PROJECTS.length && !editor ? `<p class="note">No projects yet.</p>` : "");
+
+  $("pastGrid").innerHTML = PAST.length ? PAST.map(p => `<article class="sheet past">
+      <div><div class="yr">${esc(p.year || "Completed")}</div><h2>${esc(p.title)}</h2></div>
+      ${p.desc ? `<p class="desc">${esc(p.desc)}</p>` : ""}
+      ${p.outcome ? `<div><h3>Outcome</h3><p class="outcome">${esc(p.outcome)}</p></div>` : ""}
+      <div><h3>Team</h3>${p.team.length ? `<ul>${p.team.map(n => `<li>${esc(n)}</li>`).join("")}</ul>` : `<p class="none">No team recorded.</p>`}</div>
+      ${editor ? `<div class="row"><button class="ghost" data-arch="${esc(p.id)}">Edit details</button><button class="ghost" data-restore="${esc(p.id)}">Move back to current</button></div>` : ""}
+    </article>`).join("") : `<p class="none">No past projects yet.${editor ? " When a project wraps up, tap “Move to past” on its card." : ""}</p>`;
+  $("nCur").textContent = projLoaded ? PROJECTS.length : "–"; $("nPast").textContent = projLoaded ? PAST.length : "–";
+  const isPast = tab === "past";
+  $("tabCur").setAttribute("aria-selected", String(!isPast)); $("tabPast").setAttribute("aria-selected", String(isPast));
+  grid.hidden = isPast; $("curNote").hidden = isPast; $("rosterSec").hidden = isPast;
+  $("pastGrid").hidden = !isPast; $("pastNote").hidden = !isPast;
 
   renderRoster();
   const open = PROJECTS.reduce((t, p) => t + (p.closed ? 0 : Math.max(0, p.cap - forProject(p.id).length)), 0);
@@ -235,7 +270,8 @@ function render() {
 function renderDialog(m) {
   const fp = PROJECTS.find(x => x.id === openForm);
   const es = editId && (editor || editId === uid) ? signups.find(x => x.id === editId) : null;
-  const want = loginOpen ? "login" : es ? "e:" + es.id : fp && canWrite() && !m ? "s:" + fp.id : addOpen && editor ? "add" : "";
+  const ap = archId && editor ? [...PROJECTS, ...PAST].find(x => x.id === archId) : null;
+  const want = loginOpen ? "login" : ap ? "a:" + ap.id : es ? "e:" + es.id : fp && canWrite() && !m ? "s:" + fp.id : addOpen && editor ? "add" : "";
   if ((dlg.dataset.kind || "") !== want) { dlg.dataset.kind = want; dlg.innerHTML = ""; }
   if (!want) return;
   const shell = (title, sub, form) => `<div class="dlg" data-bg="1"><div class="box" role="dialog" aria-modal="true" aria-labelledby="dt"><h2 id="dt"></h2><p id="dsub"></p>${form}</div></div>`;
@@ -262,6 +298,18 @@ function renderDialog(m) {
       else getDoc(doc(fs, "contacts", es.id)).then(d => { if (d.exists() && !$("eem").value) $("eem").value = String(d.data().email || ""); }).catch(() => {});
       $("efn").focus();
     }
+  } else if (ap) {
+    if (fresh) {
+      const isArch = ap.status === "archived", n = forProject(ap.id).length;
+      dlg.innerHTML = shell("", "", `<form data-kind="arch">
+        <label for="ay">Year or period</label><input id="ay" name="ay" maxlength="40" placeholder="e.g. 2025–2026">
+        <label for="ao">Outcome or summary (optional)</label><textarea id="ao" name="ao" maxlength="600" rows="4" style="font:inherit;font-size:16px;width:100%;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)"></textarea>
+        ${isArch ? "" : `<small style="color:var(--soft);font-size:13px">${n ? `The ${n === 1 ? "resident" : n + " residents"} on this project will be saved as its team and freed to sign up for a new project. Their emails are not kept — download the CSV first if you need them.` : "No one is signed up, so the team will be empty."}</small>`}
+        ${btns(isArch ? "Save" : "Move to past")}</form>`);
+      $("dt").textContent = isArch ? "Edit past project" : "Move to past projects"; $("dsub").textContent = ap.title;
+      $("ay").value = ap.year || academicYear(); $("ao").value = ap.outcome || "";
+      $("ay").focus();
+    }
   } else if (want === "add") {
     if (fresh) {
       dlg.innerHTML = shell("", "", `<form data-kind="add">
@@ -283,7 +331,7 @@ function renderDialog(m) {
   }
   $("derr").textContent = errMsg.dlg || "";
   const go = $("dgo"); go.disabled = busy;
-  if (busy) go.textContent = "Working…"; else go.textContent = {login:"Sign in", add:"Add project"}[want] || (es ? "Save" : "Confirm");
+  if (busy) go.textContent = "Working…"; else go.textContent = {login:"Sign in", add:"Add project"}[want] || (ap ? (ap.status === "archived" ? "Save" : "Move to past") : es ? "Save" : "Confirm");
 }
 
 /* ---------- Sign-up list: sort, group, print, CSV ---------- */
@@ -355,6 +403,7 @@ async function signUp(pid, first, last, email) {
     if (!p.exists()) throw new Error("That project no longer exists.");
     if (me.exists()) throw new Error("You're already signed up for a project. Withdraw first to switch.");
     const d = p.data(), c = Number(d.count) || 0, cap = Number(d.cap) || 4;
+    if (d.status === "archived") throw new Error("This project has ended and isn't taking sign-ups.");
     if (d.closed || c >= cap) throw new Error("Sorry — this project just filled up.");
     tx.update(pRef, {count: c + 1});
     tx.set(sRef, {first, last, name: first + " " + last, project: pid, at: serverTimestamp()});
@@ -395,7 +444,7 @@ async function loadStartingData() {
 }
 
 /* ---------- Events ---------- */
-const closeDlg = () => { if (!busy) { openForm = null; addOpen = false; editId = null; loginOpen = false; errMsg = {}; render(); } };
+const closeDlg = () => { if (!busy) { openForm = null; addOpen = false; editId = null; loginOpen = false; archId = null; errMsg = {}; render(); } };
 const friendly = e => e && e.code === "permission-denied" ? "That wasn't allowed. If you're signing up, this email may already be registered for a project." : (e && e.message) || "Something went wrong. Please try again.";
 document.addEventListener("keydown", e => { if (e.key === "Escape" && dlg.firstChild) closeDlg(); });
 document.addEventListener("click", async e => {
@@ -406,6 +455,12 @@ document.addEventListener("click", async e => {
   else if (d.cancel) closeDlg();
   else if (d.ed) { editId = d.ed; errMsg = {}; render(); }
   else if (d.add) { addOpen = true; errMsg = {}; render(); }
+  else if (d.tab) { tab = d.tab; try { history.replaceState(null, "", tab === "past" ? "#past" : location.pathname + location.search); } catch (err) {} render(); }
+  else if (d.arch) { archId = d.arch; errMsg = {}; render(); }
+  else if (d.restore) {
+    if (d.sure !== "1") { d.sure = "1"; b.textContent = "Tap again to confirm"; return; }
+    try { await updateDoc(doc(fs, "projects", d.restore), {status: "active", count: 0, closed: false}); } catch (err) { statusEl.textContent = "Couldn't move that project back."; }
+  }
   else if (b.id === "orgBtn") {
     if (isAnon) { loginOpen = true; errMsg = {}; render(); }
     else { await signOut(auth); }
@@ -450,6 +505,23 @@ dlg.addEventListener("submit", async e => {
       if (t === uid) { saved = {fn, ln, em}; try { localStorage.setItem("qi-me", JSON.stringify(saved)); } catch (err) {} }
       editId = null;
     };
+  } else if (kind === "arch") {
+    const pid = archId, p = [...PROJECTS, ...PAST].find(x => x.id === pid);
+    const year = f.ay.value.trim(), outcome = f.ao.value.trim();
+    if (!p) return fail("That project no longer exists.");
+    job = async () => {
+      if (p.status === "archived") await updateDoc(doc(fs, "projects", pid), {year, outcome});
+      else {
+        const members = forProject(pid), b = writeBatch(fs);
+        b.update(doc(fs, "projects", pid), {status: "archived", year, outcome, team: members.map(x => x.name), archivedAt: serverTimestamp(), count: 0});
+        members.forEach(x => {
+          b.delete(doc(fs, "signups", x.id)); b.delete(doc(fs, "contacts", x.id));
+          if (emails[x.id]) b.delete(doc(fs, "emails", emailKey(emails[x.id])));
+        });
+        await b.commit();
+      }
+      archId = null;
+    };
   } else if (kind === "add") {
     const title = clean(f.pt.value), desc = f.pd.value.trim(), cap = Math.round(Number(f.pc.value));
     if (!title) return fail("Please enter a project name.");
@@ -469,6 +541,7 @@ dlg.addEventListener("submit", async e => {
 });
 
 /* ---------- Start ---------- */
+window.addEventListener("hashchange", () => { tab = location.hash === "#past" ? "past" : "current"; render(); });
 render();
 if (String(firebaseConfig.apiKey).startsWith("PASTE")) {
   statusEl.textContent = "Setup needed: paste your Firebase config near the bottom of index.html.";
@@ -479,9 +552,12 @@ if (String(firebaseConfig.apiKey).startsWith("PASTE")) {
   const timer = setTimeout(() => { if (!live) { statusEl.textContent = "Can't reach the sign-up list yet — check your connection."; statusEl.dataset.failed = "1"; render(); } }, 10000);
 
   onSnapshot(collection(fs, "projects"), snap => {
-    PROJECTS = snap.docs.map(x => { const v = x.data() || {}; const c = Math.round(Number(v.cap));
-      return {id: x.id, title: String(v.title || "Untitled project"), desc: String(v.desc || ""), cap: c >= 1 && c <= 12 ? c : 4, closed: v.closed === true, order: Number(v.order) || 0}; })
-      .sort((a, b) => (a.order - b.order) || a.title.localeCompare(b.title));
+    const all = snap.docs.map(x => { const v = x.data({serverTimestamps: "estimate"}) || {}; const c = Math.round(Number(v.cap));
+      return {id: x.id, title: String(v.title || "Untitled project"), desc: String(v.desc || ""), cap: c >= 1 && c <= 12 ? c : 4, closed: v.closed === true, order: Number(v.order) || 0,
+        status: v.status === "archived" ? "archived" : "active", year: String(v.year || ""), outcome: String(v.outcome || ""),
+        team: Array.isArray(v.team) ? v.team.map(String) : [], archivedAt: v.archivedAt && v.archivedAt.toMillis ? v.archivedAt.toMillis() : 0}; });
+    PROJECTS = all.filter(p => p.status !== "archived").sort((a, b) => (a.order - b.order) || a.title.localeCompare(b.title));
+    PAST = all.filter(p => p.status === "archived").sort((a, b) => (b.archivedAt - a.archivedAt) || a.title.localeCompare(b.title));
     projLoaded = true; render();
   }, () => { statusEl.textContent = "Couldn't load the project list. Reload to try again."; });
 
