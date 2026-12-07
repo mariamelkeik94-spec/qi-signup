@@ -8,23 +8,24 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: calm, clinical, trustworthy — a residency program notice board.
-IDEA: the paper sign-up roster pinned outside the chief residents' office: each project a sheet with four numbered lines.
-PICTURE: the six rosters themselves, seats filling line by line.
-COLOUR and TYPE: Griffin Health palette — Pantone 639 blue band with the brand gradient stripe, teal-green seats, orange for "last spot"; Montserrat standing in for Gotham.
-LAYOUT: teal header with your status, then a 3/2/1-column grid of roster sheets. /
+   IDEA: the paper sign-up roster pinned outside the chief residents' office: each project a sheet with four numbered lines.
+   PICTURE: the six rosters themselves, seats filling line by line.
+   COLOUR and TYPE: Griffin Health palette — Pantone 639 blue band with the brand gradient stripe, teal-green seats, orange for "last spot"; Montserrat standing in for Gotham.
+   LAYOUT: teal header with your status, then a 3/2/1-column grid of roster sheets. */
 :root{color-scheme:light dark;--bg:#eef6fa;--ink:#0f2530;--soft:#6a6956;--sheet:#ffffff;--line:#d3e4ec;--teal:#00628a;--teal2:#00866b;--coral:#c9620c;--hd:linear-gradient(135deg,#00628a,#0093c8);--shadow:rgba(0,98,138,.45);--brand:linear-gradient(90deg,#0093c8,#40b4e2,#009879,#6bbe4a,#ffc843,#f78d2a)}
 @media (prefers-color-scheme:dark){:root{--bg:#06171f;--ink:#e3eff4;--soft:#b3b19a;--sheet:#0e2631;--line:#1f4252;--teal2:#3fc6a6;--coral:#f9a352;--hd:linear-gradient(135deg,#022c3e,#00557a);--shadow:rgba(0,0,0,.6)}}
-{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,"Century Gothic",system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-family:Montserrat,"Century Gothic",sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.1;text-wrap:balance;margin:0}
 button{font:inherit;cursor:pointer;min-height:44px;border-radius:10px;border:0;padding:0 18px;font-weight:600}
 button:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 button:disabled{cursor:not-allowed;opacity:.5}
 .band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
-@media (prefers-reduced-motion:reduce){,::before,::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+
 <style>
 header{background:var(--hd);color:#fff;position:relative}
 header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--brand)}
@@ -40,15 +41,16 @@ header p{margin:10px 0 0;color:#dcf1fa;max-width:60ch}
 @media(max-width:760px){header .in{grid-template-columns:minmax(0,1fr)}}
 </style>
 <header class="band">
-<div class="in">
-<div>
-<h1>QI Project Sign-Up</h1>
-<p>Choose one quality-improvement project. Spots are first come, first served — once a project has four residents it closes automatically.</p>
-<div class="rules"><span><i>1</i> project per resident</span><span><i>4</i> residents per project</span><span>You can only change your own sign-up</span></div>
-</div>
-<div class="me" id="me" aria-live="polite"><b>Your sign-up</b><span id="meText">Connecting…</span></div>
-</div>
+  <div class="in">
+    <div>
+      <h1>QI Project Sign-Up</h1>
+      <p>Choose one quality-improvement project. Spots are first come, first served — once a project has four residents it closes automatically.</p>
+      <div class="rules"><span><i>1</i> project per resident</span><span><i>4</i> residents per project</span><span>You can only change your own sign-up</span></div>
+    </div>
+    <div class="me" id="me" aria-live="polite"><b>Your sign-up</b><span id="meText">Connecting…</span></div>
+  </div>
 </header>
+
 <style>
 main{max-width:1240px;margin:0 auto}
 .note{font-size:14px;color:var(--soft);margin:0 0 18px;display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between}
@@ -100,34 +102,35 @@ input{font:inherit;font-size:16px;width:100%;min-height:44px;padding:8px 12px;bo
 .err{color:var(--coral);font-size:14px;font-weight:600;margin:0}
 </style>
 <main class="band">
-<style>
-.tabs{display:flex;gap:6px;margin:0 0 18px;border-bottom:2px solid var(--line);overflow-x:auto}
-.tabs button{flex:none;background:none;border-radius:10px 10px 0 0;color:var(--soft);font-size:16px;padding:0 16px;margin-bottom:-2px;border-bottom:3px solid transparent}
-.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:#0093c8}
-.tabs .c{display:inline-block;min-width:24px;padding:1px 7px;margin-left:6px;border-radius:99px;background:var(--line);color:var(--ink);font-size:13px}
-.past{border-top-color:#787762}
-.past .yr{font-size:13px;font-weight:600;color:var(--soft)}
-.past h3{font-size:13px;font-weight:700;color:var(--soft);margin:4px 0 2px}
-.past .outcome{margin:0;font-size:15px}
-.past ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
-.past li{background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:3px 12px;font-size:14px}
-.past .row{margin-top:auto}
-.pastbar{align-items:center}.pbtns{display:flex;gap:8px;flex-wrap:wrap}
-#pmsg:empty{display:none}
-.grid[hidden],.roster[hidden],.note[hidden]{display:none}
-</style>
-<nav class="tabs" role="tablist" aria-label="Projects">
-<button role="tab" id="tabCur" data-tab="current" aria-selected="true">Current projects<span class="c" id="nCur">–</span></button>
-<button role="tab" id="tabPast" data-tab="past" aria-selected="false">Past projects<span class="c" id="nPast">–</span></button>
-</nav>
-<p class="note" id="curNote"><span id="status">Loading live sign-ups…</span><span id="total"></span></p>
-<div class="grid" id="grid"></div>
-<div class="note pastbar" id="pastNote" hidden><span>Completed QI projects and the residents who worked on them.</span>
-<span class="pbtns"><button class="pbtn" id="pprint">Print past projects</button><button class="sbtn" id="pcsv">Download CSV</button></span></div>
-<p id="pmsg" class="note" aria-live="polite"></p>
-<div class="grid" id="pastGrid" hidden></div>
-<div id="dlg"></div>
+  <style>
+  .tabs{display:flex;gap:6px;margin:0 0 18px;border-bottom:2px solid var(--line);overflow-x:auto}
+  .tabs button{flex:none;background:none;border-radius:10px 10px 0 0;color:var(--soft);font-size:16px;padding:0 16px;margin-bottom:-2px;border-bottom:3px solid transparent}
+  .tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:#0093c8}
+  .tabs .c{display:inline-block;min-width:24px;padding:1px 7px;margin-left:6px;border-radius:99px;background:var(--line);color:var(--ink);font-size:13px}
+  .past{border-top-color:#787762}
+  .past .yr{font-size:13px;font-weight:600;color:var(--soft)}
+  .past h3{font-size:13px;font-weight:700;color:var(--soft);margin:4px 0 2px}
+  .past .outcome{margin:0;font-size:15px}
+  .past ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+  .past li{background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:3px 12px;font-size:14px}
+  .past .row{margin-top:auto}
+  .pastbar{align-items:center}.pbtns{display:flex;gap:8px;flex-wrap:wrap}
+  #pmsg:empty{display:none}
+  .grid[hidden],.roster[hidden],.note[hidden]{display:none}
+  </style>
+  <nav class="tabs" role="tablist" aria-label="Projects">
+    <button role="tab" id="tabCur" data-tab="current" aria-selected="true">Current projects<span class="c" id="nCur">–</span></button>
+    <button role="tab" id="tabPast" data-tab="past" aria-selected="false">Past projects<span class="c" id="nPast">–</span></button>
+  </nav>
+  <p class="note" id="curNote"><span id="status">Loading live sign-ups…</span><span id="total"></span></p>
+  <div class="grid" id="grid"></div>
+  <div class="note pastbar" id="pastNote" hidden><span>Completed QI projects and the residents who worked on them.</span>
+    <span class="pbtns"><button class="pbtn" id="pprint">Print past projects</button><button class="sbtn" id="pcsv">Download CSV</button></span></div>
+  <p id="pmsg" class="note" aria-live="polite"></p>
+  <div class="grid" id="pastGrid" hidden></div>
+  <div id="dlg"></div>
 </main>
+
 <style>
 .roster{max-width:1240px;margin:0 auto;padding-top:0}
 .rcard{background:var(--sheet);border:1px solid var(--line);border-radius:16px;padding:20px}
@@ -148,216 +151,230 @@ td.e{color:var(--soft)}
 #rmsg{font-size:14px;color:var(--soft);margin:10px 0 0;min-height:1.2em}
 </style>
 <section class="band roster" id="rosterSec">
-<div class="rcard">
-<div class="rh">
-<h2>Sign-up list</h2>
-<div class="ctl">
-<label>Group by<select id="rgrp"><option value="project">Project</option><option value="none">No grouping</option></select></label>
-<label>Sort by<select id="rsort"><option value="last">Last name</option><option value="first">First name</option><option value="project">Project</option><option value="time">Sign-up order</option></select></label>
-<button class="pbtn" id="rprint">Print list</button>
-<button class="sbtn" id="rcsv">Download CSV</button>
-</div>
-</div>
-<div id="roster"></div>
-<p id="rmsg" aria-live="polite"></p>
-</div>
+  <div class="rcard">
+    <div class="rh">
+      <h2>Sign-up list</h2>
+      <div class="ctl">
+        <label>Group by<select id="rgrp"><option value="project">Project</option><option value="none">No grouping</option></select></label>
+        <label>Sort by<select id="rsort"><option value="last">Last name</option><option value="first">First name</option><option value="project">Project</option><option value="time">Sign-up order</option></select></label>
+        <button class="pbtn" id="rprint">Print list</button>
+        <button class="sbtn" id="rcsv">Download CSV</button>
+      </div>
+    </div>
+    <div id="roster"></div>
+    <p id="rmsg" aria-live="polite"></p>
+  </div>
 </section>
+
 <style>
 .foot{max-width:1240px;margin:0 auto;padding-top:0;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:14px;color:var(--soft)}
 .foot .lnk{color:var(--soft)}
 </style>
 <footer class="band foot"><span id="orgState"></span><button class="lnk" id="orgBtn">Organizer sign-in</button></footer>
+
 <script type="module">
 // ============ Firebase web app config (project: qi-project-sign-up) ============
 const firebaseConfig = {
-apiKey: "AIzaSyB_LT0sJGc361aCIoGR7pVRNxm9GHscJdQ",
-authDomain: "qi-project-sign-up.firebaseapp.com",
-projectId: "qi-project-sign-up",
-storageBucket: "qi-project-sign-up.firebasestorage.app",
-messagingSenderId: "1015509829765",
-appId: "1:1015509829765:web:c1a05e9c561b368283c1ec"
+  apiKey: "AIzaSyB_LT0sJGc361aCIoGR7pVRNxm9GHscJdQ",
+  authDomain: "qi-project-sign-up.firebaseapp.com",
+  projectId: "qi-project-sign-up",
+  storageBucket: "qi-project-sign-up.firebasestorage.app",
+  messagingSenderId: "1015509829765",
+  appId: "1:1015509829765:web:c1a05e9c561b368283c1ec"
 };
 // ==============================================================================
+
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, onAuthStateChanged, signInAnonymously, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, collection, doc, onSnapshot, runTransaction, serverTimestamp, writeBatch, getDoc, setDoc, updateDoc, deleteDoc, Timestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
 // Starting data, loaded once by an organizer with the "Load starting data" button.
 const START_PROJECTS = [
-{id:"p1", title:"Rising Patient Grievances", closed:true, people:["Ananyan","Deepak","Calypse","Ama"]},
-{id:"p2", title:"Cardiac Amyloidosis", people:["Azan","Francis"]},
-{id:"p3", title:"Alcohol Withdrawal Order Set", people:["Kashifa"]},
-{id:"p4", title:"Patient Care Conference", people:[]},
-{id:"p5", title:"Readmission Risk Score", people:[]},
-{id:"p6", title:"Heart Failure Readmissions", people:[]},
+  {id:"p1", title:"Rising Patient Grievances", closed:true, people:["Ananyan","Deepak","Calypse","Ama"]},
+  {id:"p2", title:"Cardiac Amyloidosis", people:["Azan","Francis"]},
+  {id:"p3", title:"Alcohol Withdrawal Order Set", people:["Kashifa"]},
+  {id:"p4", title:"Patient Care Conference", people:[]},
+  {id:"p5", title:"Readmission Risk Score", people:[]},
+  {id:"p6", title:"Heart Failure Readmissions", people:[]},
 ];
+
 const $ = id => document.getElementById(id);
 const grid = $("grid"), dlg = $("dlg"), statusEl = $("status"), meText = $("meText");
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const emailKey = e => encodeURIComponent(e.trim().toLowerCase());
-const EMAIL_RE = /^[^@\s]+@[^@\s]+.[^@\s]+$/;
+const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 const PRE = Date.UTC(2026, 0, 1); // pre-assigned residents get times before this
+
 let fs = null, auth = null, uid = null, isAnon = true, editor = false, live = false, projLoaded = false;
-let PROJECTS = [], PAST = [], signups = [], emails = {}; // PROJECTS = current (active) projects only
+let PROJECTS = [], PAST = [], signups = [], emails = {};   // PROJECTS = current (active) projects only
 let tab = location.hash === "#past" ? "past" : "current", archId = null;
 const academicYear = () => { const d = new Date(), y = d.getFullYear(); return d.getMonth() >= 6 ? `${y}–${y + 1}` : `${y - 1}–${y}`; };
 let openForm = null, addOpen = false, editId = null, loginOpen = false, busy = false, errMsg = {};
 let unsubAdmin = null, unsubContacts = null;
 let saved = {}; try { saved = JSON.parse(localStorage.getItem("qi-me") || "{}") || {}; } catch (e) {}
+
 const forProject = pid => signups.filter(s => s.project === pid).sort((a,b) => (a.at - b.at) || (a.id < b.id ? -1 : 1));
 const mine = () => signups.find(s => s.id === uid);
 const canWrite = () => !!uid && live;
+
 function render() {
-const m = mine();
-if (!live) meText.textContent = statusEl.dataset.failed ? "Sign-ups unavailable right now" : "Connecting…";
-else if (m) { const p = PROJECTS.find(x => x.id === m.project); meText.textContent = (p ? p.title : "A project") + " — as " + m.name; }
-else meText.textContent = "Not signed up yet — pick a project below";
-grid.innerHTML = PROJECTS.map((p, i) => {
-const people = forProject(p.id);
-const left = p.closed ? 0 : Math.max(0, p.cap - people.length);
-const isMine = m && m.project === p.id;
-const rows = [];
-people.forEach(s => rows.push(`<li class="taken"><span class="n">${rows.length+1}</span><span class="who">${editor || s.id === uid ? `<button class="nm" data-ed="${esc(s.id)}" title="Edit">${esc(s.name)}</button>` : esc(s.name)}${editor && emails[s.id] ? `<em>${esc(emails[s.id])}</em>` : ""}${s.id === uid ? `<em>(you)</em>` : ""}</span>${editor && s.id !== uid ? `<button class="x" data-rm="${esc(s.id)}" aria-label="Remove ${esc(s.name)}">Remove</button>` : ""}</li>`));
-if (!p.closed) while (rows.length < p.cap) rows.push(`<li class="empty"><span class="n">${rows.length+1}</span><span class="who">Open spot</span></li>`);
-let act;
-if (isMine) act = `<button class="wd" data-wd="1" ${busy ? "disabled" : ""}>Withdraw my sign-up</button>`;
-else if (p.closed) act = `<div class="closed">Team complete — not taking residents</div>`;
-else if (left === 0) act = `<div class="closed">Full</div>`;
-else if (!canWrite()) act = `<button class="go" disabled>Sign up</button>`;
-else if (m) act = `<button class="go" disabled title="Withdraw from your current project first">You're already in a project</button>`;
-else act = `<button class="go" data-open="${p.id}">Sign up</button>`;
-const leftCls = p.closed || left === 0 ? "full" : left === 1 ? "last" : "";
-return `<article class="sheet${isMine ? " mine" : ""}">
-<div class="top"><div><div class="num">Project ${i+1}${editor ? ` · <button class="lnk" data-arch="${esc(p.id)}">Move to past</button>` : ""}${editor && !people.length ? ` · <button class="lnk" data-delp="${esc(p.id)}">Delete</button>` : ""}</div><h2>${esc(p.title)}</h2></div>
-<div class="left ${leftCls}">${left}<small>${left === 1 ? "spot left" : "spots left"}</small></div></div>
-${p.desc ? `<p class="desc">${esc(p.desc)}</p>` : ""}
-<ol>${rows.join("")}</ol>
-<div class="act">${errMsg[p.id] && openForm !== p.id ? `<p class="err">${esc(errMsg[p.id])}</p>` : ""}${act}</div>
-</article>`;
-}).join("")
-(editor ? `<article class="sheet addcard"><button class="addbtn" data-add="1"><span>+</span>Add a project<small>Only organizers see this</small></button></article>` : "")
-(editor && projLoaded && !PROJECTS.length && !PAST.length ? `<article class="sheet addcard"><button class="addbtn" data-seed="1"><span>⟳</span>Load starting data<small>Adds the 6 projects and 7 current residents</small></button></article>` : "")
-(projLoaded && !PROJECTS.length && !editor ? `<p class="note">No projects yet.</p>` : "");
-$("pastGrid").innerHTML = PAST.length ? PAST.map(p => `<article class="sheet past">
-<div><div class="yr">${esc(p.year || "Completed")}</div><h2>${esc(p.title)}</h2></div>
-${p.desc ? `<p class="desc">${esc(p.desc)}</p>` : ""}
-${p.outcome ? `<div><h3>Outcome</h3><p class="outcome">${esc(p.outcome)}</p></div>` : ""}
-<div><h3>Team</h3>${p.team.length ? `<ul>${p.team.map(n => `<li>${esc(n)}</li>`).join("")}</ul>` : `<p class="none">No team recorded.</p>`}</div>
-${editor ? `<div class="row"><button class="ghost" data-arch="${esc(p.id)}">Edit details</button><button class="ghost" data-restore="${esc(p.id)}">Move back to current</button></div>` : ""}
-</article>`).join("") : `<p class="none">No past projects yet.${editor ? " When a project wraps up, tap “Move to past” on its card." : ""}</p>`;
-$("nCur").textContent = projLoaded ? PROJECTS.length : "–"; $("nPast").textContent = projLoaded ? PAST.length : "–";
-const isPast = tab === "past";
-$("tabCur").setAttribute("aria-selected", String(!isPast)); $("tabPast").setAttribute("aria-selected", String(isPast));
-grid.hidden = isPast; $("curNote").hidden = isPast; $("rosterSec").hidden = isPast;
-$("pastGrid").hidden = !isPast; $("pastNote").hidden = !isPast;
-renderRoster();
-const open = PROJECTS.reduce((t, p) => t + (p.closed ? 0 : Math.max(0, p.cap - forProject(p.id).length)), 0);
-$("total").textContent = open + (open === 1 ? " open spot" : " open spots") + " across all projects";
-$("orgState").textContent = editor ? "Signed in as organizer." : !isAnon ? "Signed in, but this account isn't an organizer yet." : "";
-$("orgBtn").textContent = isAnon ? "Organizer sign-in" : "Sign out";
-renderDialog(m);
+  const m = mine();
+  if (!live) meText.textContent = statusEl.dataset.failed ? "Sign-ups unavailable right now" : "Connecting…";
+  else if (m) { const p = PROJECTS.find(x => x.id === m.project); meText.textContent = (p ? p.title : "A project") + " — as " + m.name; }
+  else meText.textContent = "Not signed up yet — pick a project below";
+
+  grid.innerHTML = PROJECTS.map((p, i) => {
+    const people = forProject(p.id);
+    const left = p.closed ? 0 : Math.max(0, p.cap - people.length);
+    const isMine = m && m.project === p.id;
+    const rows = [];
+    people.forEach(s => rows.push(`<li class="taken"><span class="n">${rows.length+1}</span><span class="who">${editor || s.id === uid ? `<button class="nm" data-ed="${esc(s.id)}" title="Edit">${esc(s.name)}</button>` : esc(s.name)}${editor && emails[s.id] ? `<em>${esc(emails[s.id])}</em>` : ""}${s.id === uid ? `<em>(you)</em>` : ""}</span>${editor && s.id !== uid ? `<button class="x" data-rm="${esc(s.id)}" aria-label="Remove ${esc(s.name)}">Remove</button>` : ""}</li>`));
+    if (!p.closed) while (rows.length < p.cap) rows.push(`<li class="empty"><span class="n">${rows.length+1}</span><span class="who">Open spot</span></li>`);
+    let act;
+    if (isMine) act = `<button class="wd" data-wd="1" ${busy ? "disabled" : ""}>Withdraw my sign-up</button>`;
+    else if (p.closed) act = `<div class="closed">Team complete — not taking residents</div>`;
+    else if (left === 0) act = `<div class="closed">Full</div>`;
+    else if (!canWrite()) act = `<button class="go" disabled>Sign up</button>`;
+    else if (m) act = `<button class="go" disabled title="Withdraw from your current project first">You're already in a project</button>`;
+    else act = `<button class="go" data-open="${p.id}">Sign up</button>`;
+    const leftCls = p.closed || left === 0 ? "full" : left === 1 ? "last" : "";
+    return `<article class="sheet${isMine ? " mine" : ""}">
+      <div class="top"><div><div class="num">Project ${i+1}${editor ? ` · <button class="lnk" data-arch="${esc(p.id)}">Move to past</button>` : ""}${editor && !people.length ? ` · <button class="lnk" data-delp="${esc(p.id)}">Delete</button>` : ""}</div><h2>${esc(p.title)}</h2></div>
+        <div class="left ${leftCls}">${left}<small>${left === 1 ? "spot left" : "spots left"}</small></div></div>
+      ${p.desc ? `<p class="desc">${esc(p.desc)}</p>` : ""}
+      <ol>${rows.join("")}</ol>
+      <div class="act">${errMsg[p.id] && openForm !== p.id ? `<p class="err">${esc(errMsg[p.id])}</p>` : ""}${act}</div>
+    </article>`;
+  }).join("")
+    + (editor ? `<article class="sheet addcard"><button class="addbtn" data-add="1"><span>+</span>Add a project<small>Only organizers see this</small></button></article>` : "")
+    + (editor && projLoaded && !PROJECTS.length && !PAST.length ? `<article class="sheet addcard"><button class="addbtn" data-seed="1"><span>⟳</span>Load starting data<small>Adds the 6 projects and 7 current residents</small></button></article>` : "")
+    + (projLoaded && !PROJECTS.length && !editor ? `<p class="note">No projects yet.</p>` : "");
+
+  $("pastGrid").innerHTML = PAST.length ? PAST.map(p => `<article class="sheet past">
+      <div><div class="yr">${esc(p.year || "Completed")}</div><h2>${esc(p.title)}</h2></div>
+      ${p.desc ? `<p class="desc">${esc(p.desc)}</p>` : ""}
+      ${p.outcome ? `<div><h3>Outcome</h3><p class="outcome">${esc(p.outcome)}</p></div>` : ""}
+      <div><h3>Team</h3>${p.team.length ? `<ul>${p.team.map(n => `<li>${esc(n)}</li>`).join("")}</ul>` : `<p class="none">No team recorded.</p>`}</div>
+      ${editor ? `<div class="row"><button class="ghost" data-arch="${esc(p.id)}">Edit details</button><button class="ghost" data-restore="${esc(p.id)}">Move back to current</button></div>` : ""}
+    </article>`).join("") : `<p class="none">No past projects yet.${editor ? " When a project wraps up, tap “Move to past” on its card." : ""}</p>`;
+  $("nCur").textContent = projLoaded ? PROJECTS.length : "–"; $("nPast").textContent = projLoaded ? PAST.length : "–";
+  const isPast = tab === "past";
+  $("tabCur").setAttribute("aria-selected", String(!isPast)); $("tabPast").setAttribute("aria-selected", String(isPast));
+  grid.hidden = isPast; $("curNote").hidden = isPast; $("rosterSec").hidden = isPast;
+  $("pastGrid").hidden = !isPast; $("pastNote").hidden = !isPast;
+
+  renderRoster();
+  const open = PROJECTS.reduce((t, p) => t + (p.closed ? 0 : Math.max(0, p.cap - forProject(p.id).length)), 0);
+  $("total").textContent = open + (open === 1 ? " open spot" : " open spots") + " across all projects";
+  $("orgState").textContent = editor ? "Signed in as organizer." : !isAnon ? "Signed in, but this account isn't an organizer yet." : "";
+  $("orgBtn").textContent = isAnon ? "Organizer sign-in" : "Sign out";
+  renderDialog(m);
 }
+
 function renderDialog(m) {
-const fp = PROJECTS.find(x => x.id === openForm);
-const es = editId && (editor || editId === uid) ? signups.find(x => x.id === editId) : null;
-const ap = archId && editor ? [...PROJECTS, ...PAST].find(x => x.id === archId) : null;
-const want = loginOpen ? "login" : ap ? "a:" + ap.id : es ? "e:" + es.id : fp && canWrite() && !m ? "s:" + fp.id : addOpen && editor ? "add" : "";
-if ((dlg.dataset.kind || "") !== want) { dlg.dataset.kind = want; dlg.innerHTML = ""; }
-if (!want) return;
-const shell = (title, sub, form) => `<div class="dlg" data-bg="1"><div class="box" role="dialog" aria-modal="true" aria-labelledby="dt"><h2 id="dt"></h2><p id="dsub"></p>${form}</div></div>`;
-const btns = label => `<p class="err" id="derr"></p><div class="row"><button type="button" class="ghost" data-cancel="1">Cancel</button><button class="go" id="dgo">${label}</button></div>`;
-const fresh = !dlg.firstChild;
-if (want === "login") {
-if (fresh) {
-dlg.innerHTML = shell("", "", `<form data-kind="login">
-<label for="lem">Organizer email</label><input id="lem" name="lem" type="email" required autocomplete="username">
-<label for="lpw">Password</label><input id="lpw" name="lpw" type="password" required autocomplete="current-password">${btns("Sign in")}</form>`);
-$("dt").textContent = "Organizer sign-in"; $("dsub").textContent = "For adding projects and managing sign-ups.";
-$("lem").focus();
+  const fp = PROJECTS.find(x => x.id === openForm);
+  const es = editId && (editor || editId === uid) ? signups.find(x => x.id === editId) : null;
+  const ap = archId && editor ? [...PROJECTS, ...PAST].find(x => x.id === archId) : null;
+  const want = loginOpen ? "login" : ap ? "a:" + ap.id : es ? "e:" + es.id : fp && canWrite() && !m ? "s:" + fp.id : addOpen && editor ? "add" : "";
+  if ((dlg.dataset.kind || "") !== want) { dlg.dataset.kind = want; dlg.innerHTML = ""; }
+  if (!want) return;
+  const shell = (title, sub, form) => `<div class="dlg" data-bg="1"><div class="box" role="dialog" aria-modal="true" aria-labelledby="dt"><h2 id="dt"></h2><p id="dsub"></p>${form}</div></div>`;
+  const btns = label => `<p class="err" id="derr"></p><div class="row"><button type="button" class="ghost" data-cancel="1">Cancel</button><button class="go" id="dgo">${label}</button></div>`;
+  const fresh = !dlg.firstChild;
+  if (want === "login") {
+    if (fresh) {
+      dlg.innerHTML = shell("", "", `<form data-kind="login">
+        <label for="lem">Organizer email</label><input id="lem" name="lem" type="email" required autocomplete="username">
+        <label for="lpw">Password</label><input id="lpw" name="lpw" type="password" required autocomplete="current-password">${btns("Sign in")}</form>`);
+      $("dt").textContent = "Organizer sign-in"; $("dsub").textContent = "For adding projects and managing sign-ups.";
+      $("lem").focus();
+    }
+  } else if (es) {
+    if (fresh) {
+      dlg.innerHTML = shell("", "", `<form data-kind="edit">
+        <label for="efn">First name</label><input id="efn" name="efn" required maxlength="40">
+        <label for="eln">Last name</label><input id="eln" name="eln" maxlength="40">
+        <label for="eem">Email address</label><input id="eem" name="eem" type="email" maxlength="80" inputmode="email" placeholder="name@example.com">${btns("Save")}</form>`);
+      const pr = PROJECTS.find(x => x.id === es.project);
+      $("dt").textContent = "Edit sign-up"; $("dsub").textContent = pr ? pr.title : "";
+      $("efn").value = es.first; $("eln").value = es.last;
+      if (editor) $("eem").value = emails[es.id] || "";
+      else getDoc(doc(fs, "contacts", es.id)).then(d => { if (d.exists() && !$("eem").value) $("eem").value = String(d.data().email || ""); }).catch(() => {});
+      $("efn").focus();
+    }
+  } else if (ap) {
+    if (fresh) {
+      const isArch = ap.status === "archived", n = forProject(ap.id).length;
+      dlg.innerHTML = shell("", "", `<form data-kind="arch">
+        <label for="ay">Year or period</label><input id="ay" name="ay" maxlength="40" placeholder="e.g. 2025–2026">
+        <label for="ao">Outcome or summary (optional)</label><textarea id="ao" name="ao" maxlength="600" rows="4" style="font:inherit;font-size:16px;width:100%;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)"></textarea>
+        ${isArch ? "" : `<small style="color:var(--soft);font-size:13px">${n ? `The ${n === 1 ? "resident" : n + " residents"} on this project will be saved as its team and freed to sign up for a new project. Their emails are not kept — download the CSV first if you need them.` : "No one is signed up, so the team will be empty."}</small>`}
+        ${btns(isArch ? "Save" : "Move to past")}</form>`);
+      $("dt").textContent = isArch ? "Edit past project" : "Move to past projects"; $("dsub").textContent = ap.title;
+      $("ay").value = ap.year || academicYear(); $("ao").value = ap.outcome || "";
+      $("ay").focus();
+    }
+  } else if (want === "add") {
+    if (fresh) {
+      dlg.innerHTML = shell("", "", `<form data-kind="add">
+        <label for="pt">Project name</label><input id="pt" name="pt" required maxlength="80">
+        <label for="pd">Short description (optional)</label><input id="pd" name="pd" maxlength="200">
+        <label for="pc">Number of spots</label><input id="pc" name="pc" type="number" min="1" max="12" value="4" inputmode="numeric">${btns("Add project")}</form>`);
+      $("dt").textContent = "Add a project"; $("dsub").textContent = "It appears on the sign-up page for everyone right away.";
+      $("pt").focus();
+    }
+  } else if (fresh) {
+    dlg.innerHTML = shell("", "", `<form data-kind="signup" data-f="${fp.id}">
+      <label for="fn">First name</label><input id="fn" name="fn" required maxlength="40" autocomplete="given-name">
+      <label for="ln">Last name</label><input id="ln" name="ln" required maxlength="40" autocomplete="family-name">
+      <label for="em">Email address</label><input id="em" name="em" type="email" required maxlength="80" autocomplete="email" inputmode="email" placeholder="name@example.com">
+      <small style="color:var(--soft);font-size:13px">Only the organizers see your email.</small>${btns("Confirm")}</form>`);
+    $("dt").textContent = fp.title; $("dsub").textContent = "Confirm your spot on this project.";
+    $("fn").value = saved.fn || ""; $("ln").value = saved.ln || ""; $("em").value = saved.em || "";
+    $("fn").focus();
+  }
+  $("derr").textContent = errMsg.dlg || "";
+  const go = $("dgo"); go.disabled = busy;
+  if (busy) go.textContent = "Working…"; else go.textContent = {login:"Sign in", add:"Add project"}[want] || (ap ? (ap.status === "archived" ? "Save" : "Move to past") : es ? "Save" : "Confirm");
 }
-} else if (es) {
-if (fresh) {
-dlg.innerHTML = shell("", "", `<form data-kind="edit">
-<label for="efn">First name</label><input id="efn" name="efn" required maxlength="40">
-<label for="eln">Last name</label><input id="eln" name="eln" maxlength="40">
-<label for="eem">Email address</label><input id="eem" name="eem" type="email" maxlength="80" inputmode="email" placeholder="name@example.com">${btns("Save")}</form>`);
-const pr = PROJECTS.find(x => x.id === es.project);
-$("dt").textContent = "Edit sign-up"; $("dsub").textContent = pr ? pr.title : "";
-$("efn").value = es.first; $("eln").value = es.last;
-if (editor) $("eem").value = emails[es.id] || "";
-else getDoc(doc(fs, "contacts", es.id)).then(d => { if (d.exists() && !$("eem").value) $("eem").value = String(d.data().email || ""); }).catch(() => {});
-$("efn").focus();
-}
-} else if (ap) {
-if (fresh) {
-const isArch = ap.status === "archived", n = forProject(ap.id).length;
-dlg.innerHTML = shell("", "", `<form data-kind="arch">
-<label for="ay">Year or period</label><input id="ay" name="ay" maxlength="40" placeholder="e.g. 2025–2026">
-<label for="ao">Outcome or summary (optional)</label><textarea id="ao" name="ao" maxlength="600" rows="4" style="font:inherit;font-size:16px;width:100%;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)"></textarea>
-${isArch ? "" : `<small style="color:var(--soft);font-size:13px">${n ? `The ${n === 1 ? "resident" : n + " residents"} on this project will be saved as its team and freed to sign up for a new project. Their emails are not kept — download the CSV first if you need them.` : "No one is signed up, so the team will be empty."}</small>`}
-${btns(isArch ? "Save" : "Move to past")}</form>`);
-$("dt").textContent = isArch ? "Edit past project" : "Move to past projects"; $("dsub").textContent = ap.title;
-$("ay").value = ap.year || academicYear(); $("ao").value = ap.outcome || "";
-$("ay").focus();
-}
-} else if (want === "add") {
-if (fresh) {
-dlg.innerHTML = shell("", "", `<form data-kind="add">
-<label for="pt">Project name</label><input id="pt" name="pt" required maxlength="80">
-<label for="pd">Short description (optional)</label><input id="pd" name="pd" maxlength="200">
-<label for="pc">Number of spots</label><input id="pc" name="pc" type="number" min="1" max="12" value="4" inputmode="numeric">${btns("Add project")}</form>`);
-$("dt").textContent = "Add a project"; $("dsub").textContent = "It appears on the sign-up page for everyone right away.";
-$("pt").focus();
-}
-} else if (fresh) {
-dlg.innerHTML = shell("", "", `<form data-kind="signup" data-f="${fp.id}">
-<label for="fn">First name</label><input id="fn" name="fn" required maxlength="40" autocomplete="given-name">
-<label for="ln">Last name</label><input id="ln" name="ln" required maxlength="40" autocomplete="family-name">
-<label for="em">Email address</label><input id="em" name="em" type="email" required maxlength="80" autocomplete="email" inputmode="email" placeholder="name@example.com">
-<small style="color:var(--soft);font-size:13px">Only the organizers see your email.</small>${btns("Confirm")}</form>`);
-$("dt").textContent = fp.title; $("dsub").textContent = "Confirm your spot on this project.";
-$("fn").value = saved.fn || ""; $("ln").value = saved.ln || ""; $("em").value = saved.em || "";
-$("fn").focus();
-}
-$("derr").textContent = errMsg.dlg || "";
-const go = $("dgo"); go.disabled = busy;
-if (busy) go.textContent = "Working…"; else go.textContent = {login:"Sign in", add:"Add project"}[want] || (ap ? (ap.status === "archived" ? "Save" : "Move to past") : es ? "Save" : "Confirm");
-}
-/* ---------- Sign-up list: sort, group, print, CSV ---------- /
+
+/* ---------- Sign-up list: sort, group, print, CSV ---------- */
 const rgrp = $("rgrp"), rsort = $("rsort"), rosterEl = $("roster"), rmsg = $("rmsg");
 try { const o = JSON.parse(localStorage.getItem("qi-roster") || "{}"); if (o.g === "project" || o.g === "none") rgrp.value = o.g; if (o.s) rsort.value = o.s; } catch (e) {}
 const lastKey = s => (s.last || s.first || s.name).toLowerCase();
 function rosterData() {
-const pIndex = Object.fromEntries(PROJECTS.map((p, i) => [p.id, i]));
-const rows = signups.filter(s => s.project in pIndex).map(s => ({...s, ptitle: PROJECTS[pIndex[s.project]].title, pi: pIndex[s.project], email: editor ? (emails[s.id] || "") : ""}));
-const cmp = {
-last: (a, b) => lastKey(a).localeCompare(lastKey(b)) || a.first.localeCompare(b.first),
-first: (a, b) => a.first.toLowerCase().localeCompare(b.first.toLowerCase()) || lastKey(a).localeCompare(lastKey(b)),
-project: (a, b) => (a.pi - b.pi) || lastKey(a).localeCompare(lastKey(b)),
-time: (a, b) => (a.at - b.at) || (a.id < b.id ? -1 : 1),
-}[rsort.value];
-rows.sort(cmp);
-const g = rgrp.value, groups = [];
-if (g === "project") PROJECTS.forEach(p => { const list = rows.filter(x => x.project === p.id); groups.push({label: p.title, note: `${list.length} of ${p.cap}`, list}); });
-else groups.push({label: "", note: "", list: rows});
-return {groups, total: rows.length, showProject: g !== "project"};
+  const pIndex = Object.fromEntries(PROJECTS.map((p, i) => [p.id, i]));
+  const rows = signups.filter(s => s.project in pIndex).map(s => ({...s, ptitle: PROJECTS[pIndex[s.project]].title, pi: pIndex[s.project], email: editor ? (emails[s.id] || "") : ""}));
+  const cmp = {
+    last: (a, b) => lastKey(a).localeCompare(lastKey(b)) || a.first.localeCompare(b.first),
+    first: (a, b) => a.first.toLowerCase().localeCompare(b.first.toLowerCase()) || lastKey(a).localeCompare(lastKey(b)),
+    project: (a, b) => (a.pi - b.pi) || lastKey(a).localeCompare(lastKey(b)),
+    time: (a, b) => (a.at - b.at) || (a.id < b.id ? -1 : 1),
+  }[rsort.value];
+  rows.sort(cmp);
+  const g = rgrp.value, groups = [];
+  if (g === "project") PROJECTS.forEach(p => { const list = rows.filter(x => x.project === p.id); groups.push({label: p.title, note: `${list.length} of ${p.cap}`, list}); });
+  else groups.push({label: "", note: "", list: rows});
+  return {groups, total: rows.length, showProject: g !== "project"};
 }
 function tableHtml(list, showProject) {
-if (!list.length) return `<p class="none">No residents signed up yet.</p>`;
-return `<table><thead><tr><th>#</th><th>Last name</th><th>First name</th>${showProject ? "<th>Project</th>" : ""}${editor ? "<th>Email</th>" : ""}</tr></thead><tbody>${
-list.map((x, i) => `<tr><td>${i + 1}</td><td>${esc(x.last)}</td><td>${esc(x.first)}</td>${showProject ? `<td>${esc(x.ptitle)}</td>` : ""}${editor ? `<td class="e">${esc(x.email)}</td>` : ""}</tr>`).join("")}</tbody></table>`;
+  if (!list.length) return `<p class="none">No residents signed up yet.</p>`;
+  return `<table><thead><tr><th>#</th><th>Last name</th><th>First name</th>${showProject ? "<th>Project</th>" : ""}${editor ? "<th>Email</th>" : ""}</tr></thead><tbody>${
+    list.map((x, i) => `<tr><td>${i + 1}</td><td>${esc(x.last)}</td><td>${esc(x.first)}</td>${showProject ? `<td>${esc(x.ptitle)}</td>` : ""}${editor ? `<td class="e">${esc(x.email)}</td>` : ""}</tr>`).join("")}</tbody></table>`;
 }
 function renderRoster() {
-const d = rosterData();
-rosterEl.innerHTML = d.groups.map(g => `${g.label ? `<div class="rg">${esc(g.label)}<small>${esc(g.note)}</small></div>` : ""}${tableHtml(g.list, d.showProject)}`).join("") || `<p class="none">No residents signed up yet.</p>`;
+  const d = rosterData();
+  rosterEl.innerHTML = d.groups.map(g => `${g.label ? `<div class="rg">${esc(g.label)}<small>${esc(g.note)}</small></div>` : ""}${tableHtml(g.list, d.showProject)}`).join("") || `<p class="none">No residents signed up yet.</p>`;
 }
 [rgrp, rsort].forEach(el => el.addEventListener("change", () => { try { localStorage.setItem("qi-roster", JSON.stringify({g: rgrp.value, s: rsort.value})); } catch (e) {} renderRoster(); }));
+
 $("rprint").addEventListener("click", () => {
-const d = rosterData();
-const today = new Date().toLocaleDateString("en-US", {year: "numeric", month: "long", day: "numeric"});
-const body = d.groups.map(g => `<section>${g.label ? `<h2>${esc(g.label)} <small>${esc(g.note)}</small></h2>` : ""}${tableHtml(g.list, d.showProject)}</section>`).join("");
-const w = window.open("", "_blank");
-if (!w) { rmsg.textContent = "Your browser blocked the print window. Allow pop-ups for this site and try again."; return; }
-w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>QI Project Sign-Up List</title><style>
+  const d = rosterData();
+  const today = new Date().toLocaleDateString("en-US", {year: "numeric", month: "long", day: "numeric"});
+  const body = d.groups.map(g => `<section>${g.label ? `<h2>${esc(g.label)} <small>${esc(g.note)}</small></h2>` : ""}${tableHtml(g.list, d.showProject)}</section>`).join("");
+  const w = window.open("", "_blank");
+  if (!w) { rmsg.textContent = "Your browser blocked the print window. Allow pop-ups for this site and try again."; return; }
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>QI Project Sign-Up List</title><style>
 body{font:12pt/1.4 "Century Gothic",Montserrat,Arial,sans-serif;color:#111;margin:28px}
 h1{font-size:20pt;margin:0;color:#00628a}.sub{color:#555;margin:4px 0 18px;padding-bottom:10px;border-bottom:4px solid #0093c8}
 h2{font-size:13pt;margin:18px 0 6px;color:#00628a}h2 small{color:#666;font-weight:normal;font-size:10pt}
@@ -365,235 +382,241 @@ section{break-inside:avoid}table{width:100%;border-collapse:collapse}th{text-ali
 td{border-bottom:1px solid #ddd;padding:6px 8px 6px 0}.none{color:#777;font-style:italic;font-size:10pt;margin:2px 0}.e{color:#444}
 @page{margin:16mm}</style></head><body><h1>QI Project Sign-Up List</h1>
 <p class="sub">${d.total} residents · ${PROJECTS.length} projects · printed ${esc(today)}</p>${body}</body></html>`);
-w.document.close();
-setTimeout(() => { w.focus(); w.print(); }, 300);
+  w.document.close();
+  setTimeout(() => { w.focus(); w.print(); }, 300);
 });
 function pastGroups() {
-const by = new Map();
-PAST.forEach(p => { const k = p.year || "Year not recorded"; if (!by.has(k)) by.set(k, []); by.get(k).push(p); });
-return [...by.entries()].sort((a, b) => b[0].localeCompare(a[0]));
+  const by = new Map();
+  PAST.forEach(p => { const k = p.year || "Year not recorded"; if (!by.has(k)) by.set(k, []); by.get(k).push(p); });
+  return [...by.entries()].sort((a, b) => b[0].localeCompare(a[0]));
 }
 $("pprint").addEventListener("click", () => {
-const pm = $("pmsg"); pm.textContent = "";
-if (!PAST.length) { pm.textContent = "There are no past projects to print yet."; return; }
-const today = new Date().toLocaleDateString("en-US", {year: "numeric", month: "long", day: "numeric"});
-const body = pastGroups().map(([yr, list]) => `<h2>${esc(yr)} <small>${list.length} ${list.length === 1 ? "project" : "projects"}</small></h2>${
-list.map(p => `<div class="proj"><h3>${esc(p.title)}</h3>${p.desc ? `<p>${esc(p.desc)}</p>` : ""}${p.outcome ? `<p><b>Outcome:</b> ${esc(p.outcome)}</p>` : ""}<p><b>Team:</b> ${p.team.length ? p.team.map(esc).join(", ") : "<i>Not recorded</i>"}</p></div>`).join("")}`).join("");
-const w = window.open("", "_blank");
-if (!w) { pm.textContent = "Your browser blocked the print window. Allow pop-ups for this site and try again."; return; }
-w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Past QI Projects</title><style>
+  const pm = $("pmsg"); pm.textContent = "";
+  if (!PAST.length) { pm.textContent = "There are no past projects to print yet."; return; }
+  const today = new Date().toLocaleDateString("en-US", {year: "numeric", month: "long", day: "numeric"});
+  const body = pastGroups().map(([yr, list]) => `<h2>${esc(yr)} <small>${list.length} ${list.length === 1 ? "project" : "projects"}</small></h2>${
+    list.map(p => `<div class="proj"><h3>${esc(p.title)}</h3>${p.desc ? `<p>${esc(p.desc)}</p>` : ""}${p.outcome ? `<p><b>Outcome:</b> ${esc(p.outcome)}</p>` : ""}<p><b>Team:</b> ${p.team.length ? p.team.map(esc).join(", ") : "<i>Not recorded</i>"}</p></div>`).join("")}`).join("");
+  const w = window.open("", "_blank");
+  if (!w) { pm.textContent = "Your browser blocked the print window. Allow pop-ups for this site and try again."; return; }
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Past QI Projects</title><style>
 body{font:12pt/1.45 "Century Gothic",Montserrat,Arial,sans-serif;color:#111;margin:28px}
 h1{font-size:20pt;margin:0;color:#00628a}.sub{color:#555;margin:4px 0 14px;padding-bottom:10px;border-bottom:4px solid #0093c8}
 h2{font-size:14pt;margin:20px 0 4px;color:#00628a;border-bottom:1.5px solid #bbb;padding-bottom:3px}h2 small{color:#666;font-weight:normal;font-size:10pt}
 .proj{break-inside:avoid;padding:8px 0 6px;border-bottom:1px solid #ddd}h3{font-size:12pt;margin:0 0 3px}p{margin:2px 0}
 @page{margin:16mm}</style></head><body><h1>Past QI Projects</h1>
 <p class="sub">${PAST.length} ${PAST.length === 1 ? "project" : "projects"} · printed ${esc(today)}</p>${body}</body></html>`);
-w.document.close();
-setTimeout(() => { w.focus(); w.print(); }, 300);
+  w.document.close();
+  setTimeout(() => { w.focus(); w.print(); }, 300);
 });
 $("pcsv").addEventListener("click", () => {
-const pm = $("pmsg"); pm.textContent = "";
-if (!PAST.length) { pm.textContent = "There are no past projects to download yet."; return; }
-const q = v => `"${String(v).replace(/"/g, '""')}"`;
-const lines = [["Year", "Project", "Description", "Outcome", "Team"].map(q).join(",")];
-pastGroups().forEach(([yr, list]) => list.forEach(p => lines.push([p.year, p.title, p.desc, p.outcome, p.team.join("; ")].map(q).join(","))));
-const a = document.createElement("a");
-a.href = URL.createObjectURL(new Blob(["\ufeff" + lines.join("\r
-")], {type: "text/csv"}));
-a.download = "Past QI projects.csv"; document.body.appendChild(a); a.click(); a.remove();
-setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  const pm = $("pmsg"); pm.textContent = "";
+  if (!PAST.length) { pm.textContent = "There are no past projects to download yet."; return; }
+  const q = v => `"${String(v).replace(/"/g, '""')}"`;
+  const lines = [["Year", "Project", "Description", "Outcome", "Team"].map(q).join(",")];
+  pastGroups().forEach(([yr, list]) => list.forEach(p => lines.push([p.year, p.title, p.desc, p.outcome, p.team.join("; ")].map(q).join(","))));
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["\ufeff" + lines.join("\r\n")], {type: "text/csv"}));
+  a.download = "Past QI projects.csv"; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 });
 $("rcsv").addEventListener("click", () => {
-const d = rosterData(), q = v => `"${String(v).replace(/"/g, '""')}"`;
-const lines = [["Project", "Last name", "First name", ...(editor ? ["Email"] : []), "Signed up"].map(q).join(",")];
-d.groups.forEach(g => g.list.forEach(x => lines.push([x.ptitle, x.last, x.first, ...(editor ? [x.email] : []), x.at > PRE ? new Date(x.at).toLocaleString("en-US") : "Pre-assigned"].map(q).join(","))));
-const a = document.createElement("a");
-a.href = URL.createObjectURL(new Blob(["﻿" + lines.join("\r
-")], {type: "text/csv"}));
-a.download = "QI sign-up list.csv"; document.body.appendChild(a); a.click(); a.remove();
-setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  const d = rosterData(), q = v => `"${String(v).replace(/"/g, '""')}"`;
+  const lines = [["Project", "Last name", "First name", ...(editor ? ["Email"] : []), "Signed up"].map(q).join(",")];
+  d.groups.forEach(g => g.list.forEach(x => lines.push([x.ptitle, x.last, x.first, ...(editor ? [x.email] : []), x.at > PRE ? new Date(x.at).toLocaleString("en-US") : "Pre-assigned"].map(q).join(","))));
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["﻿" + lines.join("\r\n")], {type: "text/csv"}));
+  a.download = "QI sign-up list.csv"; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 });
-/* ---------- Database actions ---------- /
+
+/* ---------- Database actions ---------- */
 async function signUp(pid, first, last, email) {
-await runTransaction(fs, async tx => {
-const pRef = doc(fs, "projects", pid), sRef = doc(fs, "signups", uid);
-const p = await tx.get(pRef), me = await tx.get(sRef);
-if (!p.exists()) throw new Error("That project no longer exists.");
-if (me.exists()) throw new Error("You're already signed up for a project. Withdraw first to switch.");
-const d = p.data(), c = Number(d.count) || 0, cap = Number(d.cap) || 4;
-if (d.status === "archived") throw new Error("This project has ended and isn't taking sign-ups.");
-if (d.closed || c >= cap) throw new Error("Sorry — this project just filled up.");
-tx.update(pRef, {count: c + 1});
-tx.set(sRef, {first, last, name: first + " " + last, project: pid, at: serverTimestamp()});
-tx.set(doc(fs, "contacts", uid), {email});
-tx.set(doc(fs, "emails", emailKey(email)), {uid});
-});
+  await runTransaction(fs, async tx => {
+    const pRef = doc(fs, "projects", pid), sRef = doc(fs, "signups", uid);
+    const p = await tx.get(pRef), me = await tx.get(sRef);
+    if (!p.exists()) throw new Error("That project no longer exists.");
+    if (me.exists()) throw new Error("You're already signed up for a project. Withdraw first to switch.");
+    const d = p.data(), c = Number(d.count) || 0, cap = Number(d.cap) || 4;
+    if (d.status === "archived") throw new Error("This project has ended and isn't taking sign-ups.");
+    if (d.closed || c >= cap) throw new Error("Sorry — this project just filled up.");
+    tx.update(pRef, {count: c + 1});
+    tx.set(sRef, {first, last, name: first + " " + last, project: pid, at: serverTimestamp()});
+    tx.set(doc(fs, "contacts", uid), {email});
+    tx.set(doc(fs, "emails", emailKey(email)), {uid});
+  });
 }
 async function removeEntry(t) {
-await runTransaction(fs, async tx => {
-const sRef = doc(fs, "signups", t), cRef = doc(fs, "contacts", t);
-const s = await tx.get(sRef); if (!s.exists()) return;
-const pRef = doc(fs, "projects", String(s.data().project));
-const p = await tx.get(pRef), c = await tx.get(cRef);
-if (p.exists()) tx.update(pRef, {count: Math.max(0, (Number(p.data().count) || 0) - 1)});
-tx.delete(sRef);
-if (c.exists()) { tx.delete(cRef); if (c.data().email) tx.delete(doc(fs, "emails", emailKey(c.data().email))); }
-});
+  await runTransaction(fs, async tx => {
+    const sRef = doc(fs, "signups", t), cRef = doc(fs, "contacts", t);
+    const s = await tx.get(sRef); if (!s.exists()) return;
+    const pRef = doc(fs, "projects", String(s.data().project));
+    const p = await tx.get(pRef), c = await tx.get(cRef);
+    if (p.exists()) tx.update(pRef, {count: Math.max(0, (Number(p.data().count) || 0) - 1)});
+    tx.delete(sRef);
+    if (c.exists()) { tx.delete(cRef); if (c.data().email) tx.delete(doc(fs, "emails", emailKey(c.data().email))); }
+  });
 }
 async function editEntry(t, first, last, email) {
-const cRef = doc(fs, "contacts", t);
-let oldEm = ""; try { const c = await getDoc(cRef); if (c.exists()) oldEm = String(c.data().email || ""); } catch (e) {}
-const b = writeBatch(fs);
-b.update(doc(fs, "signups", t), {first, last, name: last ? first + " " + last : first});
-if (email !== oldEm) {
-if (oldEm) b.delete(doc(fs, "emails", emailKey(oldEm)));
-if (email) { b.set(cRef, {email}); b.set(doc(fs, "emails", emailKey(email)), {uid: t}); }
-else if (oldEm) b.delete(cRef);
-}
-await b.commit();
+  const cRef = doc(fs, "contacts", t);
+  let oldEm = ""; try { const c = await getDoc(cRef); if (c.exists()) oldEm = String(c.data().email || ""); } catch (e) {}
+  const b = writeBatch(fs);
+  b.update(doc(fs, "signups", t), {first, last, name: last ? first + " " + last : first});
+  if (email !== oldEm) {
+    if (oldEm) b.delete(doc(fs, "emails", emailKey(oldEm)));
+    if (email) { b.set(cRef, {email}); b.set(doc(fs, "emails", emailKey(email)), {uid: t}); }
+    else if (oldEm) b.delete(cRef);
+  }
+  await b.commit();
 }
 async function loadStartingData() {
-const b = writeBatch(fs); let n = 0;
-START_PROJECTS.forEach((p, i) => {
-b.set(doc(fs, "projects", p.id), {title: p.title, desc: "", cap: 4, closed: !!p.closed, order: i + 1, count: p.people.length});
-p.people.forEach(name => { n++; b.set(doc(fs, "signups", "seed-" + name.toLowerCase()), {first: name, last: "", name, project: p.id, at: Timestamp.fromMillis(PRE - 100000 + n)}); });
-});
-await b.commit();
+  const b = writeBatch(fs); let n = 0;
+  START_PROJECTS.forEach((p, i) => {
+    b.set(doc(fs, "projects", p.id), {title: p.title, desc: "", cap: 4, closed: !!p.closed, order: i + 1, count: p.people.length});
+    p.people.forEach(name => { n++; b.set(doc(fs, "signups", "seed-" + name.toLowerCase()), {first: name, last: "", name, project: p.id, at: Timestamp.fromMillis(PRE - 100000 + n)}); });
+  });
+  await b.commit();
 }
-/* ---------- Events ---------- /
+
+/* ---------- Events ---------- */
 const closeDlg = () => { if (!busy) { openForm = null; addOpen = false; editId = null; loginOpen = false; archId = null; errMsg = {}; render(); } };
 const friendly = e => e && e.code === "permission-denied" ? "That wasn't allowed. If you're signing up, this email may already be registered for a project." : (e && e.message) || "Something went wrong. Please try again.";
 document.addEventListener("keydown", e => { if (e.key === "Escape" && dlg.firstChild) closeDlg(); });
 document.addEventListener("click", async e => {
-if (e.target.dataset && e.target.dataset.bg) { closeDlg(); return; }
-const b = e.target.closest("button"); if (!b) return;
-const d = b.dataset;
-if (d.open) { openForm = d.open; errMsg = {}; render(); }
-else if (d.cancel) closeDlg();
-else if (d.ed) { editId = d.ed; errMsg = {}; render(); }
-else if (d.add) { addOpen = true; errMsg = {}; render(); }
-else if (d.tab) { tab = d.tab; try { history.replaceState(null, "", tab === "past" ? "#past" : location.pathname + location.search); } catch (err) {} render(); }
-else if (d.arch) { archId = d.arch; errMsg = {}; render(); }
-else if (d.restore) {
-if (d.sure !== "1") { d.sure = "1"; b.textContent = "Tap again to confirm"; return; }
-try { await updateDoc(doc(fs, "projects", d.restore), {status: "active", count: 0, closed: false}); } catch (err) { statusEl.textContent = "Couldn't move that project back."; }
-}
-else if (b.id === "orgBtn") {
-if (isAnon) { loginOpen = true; errMsg = {}; render(); }
-else { await signOut(auth); }
-} else if (d.seed) {
-busy = true; render();
-try { await loadStartingData(); } catch (err) { statusEl.textContent = "Couldn't load the starting data: " + friendly(err); }
-busy = false; render();
-} else if (d.delp) {
-if (d.sure !== "1") { d.sure = "1"; b.textContent = "Tap again to delete"; return; }
-if (forProject(d.delp).length) return;
-try { await deleteDoc(doc(fs, "projects", d.delp)); } catch (err) { statusEl.textContent = "Couldn't delete that project."; }
-} else if (d.wd) {
-if (d.sure !== "1") { d.sure = "1"; b.textContent = "Tap again to confirm"; return; }
-const pid = mine()?.project; busy = true; render();
-try { await removeEntry(uid); } catch (err) { errMsg[pid] = "Couldn't withdraw. Please try again."; }
-busy = false; render();
-} else if (d.rm) {
-if (d.sure !== "1") { d.sure = "1"; b.textContent = "Confirm"; return; }
-try { await removeEntry(d.rm); } catch (err) { statusEl.textContent = "Couldn't remove that entry."; }
-}
+  if (e.target.dataset && e.target.dataset.bg) { closeDlg(); return; }
+  const b = e.target.closest("button"); if (!b) return;
+  const d = b.dataset;
+  if (d.open) { openForm = d.open; errMsg = {}; render(); }
+  else if (d.cancel) closeDlg();
+  else if (d.ed) { editId = d.ed; errMsg = {}; render(); }
+  else if (d.add) { addOpen = true; errMsg = {}; render(); }
+  else if (d.tab) { tab = d.tab; try { history.replaceState(null, "", tab === "past" ? "#past" : location.pathname + location.search); } catch (err) {} render(); }
+  else if (d.arch) { archId = d.arch; errMsg = {}; render(); }
+  else if (d.restore) {
+    if (d.sure !== "1") { d.sure = "1"; b.textContent = "Tap again to confirm"; return; }
+    try { await updateDoc(doc(fs, "projects", d.restore), {status: "active", count: 0, closed: false}); } catch (err) { statusEl.textContent = "Couldn't move that project back."; }
+  }
+  else if (b.id === "orgBtn") {
+    if (isAnon) { loginOpen = true; errMsg = {}; render(); }
+    else { await signOut(auth); }
+  } else if (d.seed) {
+    busy = true; render();
+    try { await loadStartingData(); } catch (err) { statusEl.textContent = "Couldn't load the starting data: " + friendly(err); }
+    busy = false; render();
+  } else if (d.delp) {
+    if (d.sure !== "1") { d.sure = "1"; b.textContent = "Tap again to delete"; return; }
+    if (forProject(d.delp).length) return;
+    try { await deleteDoc(doc(fs, "projects", d.delp)); } catch (err) { statusEl.textContent = "Couldn't delete that project."; }
+  } else if (d.wd) {
+    if (d.sure !== "1") { d.sure = "1"; b.textContent = "Tap again to confirm"; return; }
+    const pid = mine()?.project; busy = true; render();
+    try { await removeEntry(uid); } catch (err) { errMsg[pid] = "Couldn't withdraw. Please try again."; }
+    busy = false; render();
+  } else if (d.rm) {
+    if (d.sure !== "1") { d.sure = "1"; b.textContent = "Confirm"; return; }
+    try { await removeEntry(d.rm); } catch (err) { statusEl.textContent = "Couldn't remove that entry."; }
+  }
 });
+
 dlg.addEventListener("submit", async e => {
-e.preventDefault();
-const f = e.target, kind = f.dataset.kind, clean = v => v.trim().replace(/\s+/g, " ");
-const fail = msg => { errMsg.dlg = msg; render(); };
-let job;
-if (kind === "login") {
-job = async () => { await signInWithEmailAndPassword(auth, f.lem.value.trim(), f.lpw.value); loginOpen = false; };
-} else if (kind === "signup") {
-const fn = clean(f.fn.value), ln = clean(f.ln.value), em = f.em.value.trim().toLowerCase();
-if (!fn || !ln) return fail("Please enter your first and last name.");
-if (!EMAIL_RE.test(em)) return fail("Please enter a valid email address.");
-saved = {fn, ln, em}; try { localStorage.setItem("qi-me", JSON.stringify(saved)); } catch (err) {}
-job = async () => { await signUp(f.dataset.f, fn, ln, em); openForm = null; };
-} else if (kind === "edit") {
-const t = editId, fn = clean(f.efn.value), ln = clean(f.eln.value), em = f.eem.value.trim().toLowerCase();
-if (!fn || (!ln && !editor)) return fail("Please enter a first and last name.");
-if ((em || !editor) && !EMAIL_RE.test(em)) return fail("Please enter a valid email address.");
-job = async () => {
-await editEntry(t, fn, ln, em);
-if (t === uid) { saved = {fn, ln, em}; try { localStorage.setItem("qi-me", JSON.stringify(saved)); } catch (err) {} }
-editId = null;
-};
-} else if (kind === "arch") {
-const pid = archId, p = [...PROJECTS, ...PAST].find(x => x.id === pid);
-const year = f.ay.value.trim(), outcome = f.ao.value.trim();
-if (!p) return fail("That project no longer exists.");
-job = async () => {
-if (p.status === "archived") await updateDoc(doc(fs, "projects", pid), {year, outcome});
-else {
-const members = forProject(pid), b = writeBatch(fs);
-b.update(doc(fs, "projects", pid), {status: "archived", year, outcome, team: members.map(x => x.name), archivedAt: serverTimestamp(), count: 0});
-members.forEach(x => {
-b.delete(doc(fs, "signups", x.id)); b.delete(doc(fs, "contacts", x.id));
-if (emails[x.id]) b.delete(doc(fs, "emails", emailKey(emails[x.id])));
+  e.preventDefault();
+  const f = e.target, kind = f.dataset.kind, clean = v => v.trim().replace(/\s+/g, " ");
+  const fail = msg => { errMsg.dlg = msg; render(); };
+  let job;
+  if (kind === "login") {
+    job = async () => { await signInWithEmailAndPassword(auth, f.lem.value.trim(), f.lpw.value); loginOpen = false; };
+  } else if (kind === "signup") {
+    const fn = clean(f.fn.value), ln = clean(f.ln.value), em = f.em.value.trim().toLowerCase();
+    if (!fn || !ln) return fail("Please enter your first and last name.");
+    if (!EMAIL_RE.test(em)) return fail("Please enter a valid email address.");
+    saved = {fn, ln, em}; try { localStorage.setItem("qi-me", JSON.stringify(saved)); } catch (err) {}
+    job = async () => { await signUp(f.dataset.f, fn, ln, em); openForm = null; };
+  } else if (kind === "edit") {
+    const t = editId, fn = clean(f.efn.value), ln = clean(f.eln.value), em = f.eem.value.trim().toLowerCase();
+    if (!fn || (!ln && !editor)) return fail("Please enter a first and last name.");
+    if ((em || !editor) && !EMAIL_RE.test(em)) return fail("Please enter a valid email address.");
+    job = async () => {
+      await editEntry(t, fn, ln, em);
+      if (t === uid) { saved = {fn, ln, em}; try { localStorage.setItem("qi-me", JSON.stringify(saved)); } catch (err) {} }
+      editId = null;
+    };
+  } else if (kind === "arch") {
+    const pid = archId, p = [...PROJECTS, ...PAST].find(x => x.id === pid);
+    const year = f.ay.value.trim(), outcome = f.ao.value.trim();
+    if (!p) return fail("That project no longer exists.");
+    job = async () => {
+      if (p.status === "archived") await updateDoc(doc(fs, "projects", pid), {year, outcome});
+      else {
+        const members = forProject(pid), b = writeBatch(fs);
+        b.update(doc(fs, "projects", pid), {status: "archived", year, outcome, team: members.map(x => x.name), archivedAt: serverTimestamp(), count: 0});
+        members.forEach(x => {
+          b.delete(doc(fs, "signups", x.id)); b.delete(doc(fs, "contacts", x.id));
+          if (emails[x.id]) b.delete(doc(fs, "emails", emailKey(emails[x.id])));
+        });
+        await b.commit();
+      }
+      archId = null;
+    };
+  } else if (kind === "add") {
+    const title = clean(f.pt.value), desc = f.pd.value.trim(), cap = Math.round(Number(f.pc.value));
+    if (!title) return fail("Please enter a project name.");
+    if (!(cap >= 1 && cap <= 12)) return fail("Spots must be between 1 and 12.");
+    if (PROJECTS.some(p => p.title.toLowerCase() === title.toLowerCase())) return fail("A project with that name already exists.");
+    job = async () => {
+      const order = PROJECTS.reduce((mx, p) => Math.max(mx, p.order), 0) + 1;
+      await setDoc(doc(collection(fs, "projects")), {title, desc, cap, closed: false, order, count: 0});
+      addOpen = false;
+    };
+  }
+  if (!job) return;
+  busy = true; errMsg = {}; render();
+  try { await job(); }
+  catch (err) { errMsg.dlg = kind === "login" ? "Wrong email or password." : friendly(err); }
+  busy = false; render();
 });
-await b.commit();
-}
-archId = null;
-};
-} else if (kind === "add") {
-const title = clean(f.pt.value), desc = f.pd.value.trim(), cap = Math.round(Number(f.pc.value));
-if (!title) return fail("Please enter a project name.");
-if (!(cap >= 1 && cap <= 12)) return fail("Spots must be between 1 and 12.");
-if (PROJECTS.some(p => p.title.toLowerCase() === title.toLowerCase())) return fail("A project with that name already exists.");
-job = async () => {
-const order = PROJECTS.reduce((mx, p) => Math.max(mx, p.order), 0) + 1;
-await setDoc(doc(collection(fs, "projects")), {title, desc, cap, closed: false, order, count: 0});
-addOpen = false;
-};
-}
-if (!job) return;
-busy = true; errMsg = {}; render();
-try { await job(); }
-catch (err) { errMsg.dlg = kind === "login" ? "Wrong email or password." : friendly(err); }
-busy = false; render();
-});
-/* ---------- Start ---------- /
+
+/* ---------- Start ---------- */
 window.addEventListener("hashchange", () => { tab = location.hash === "#past" ? "past" : "current"; render(); });
 render();
 if (String(firebaseConfig.apiKey).startsWith("PASTE")) {
-statusEl.textContent = "Setup needed: paste your Firebase config near the bottom of index.html.";
-statusEl.dataset.failed = "1"; render();
+  statusEl.textContent = "Setup needed: paste your Firebase config near the bottom of index.html.";
+  statusEl.dataset.failed = "1"; render();
 } else {
-const app = initializeApp(firebaseConfig);
-fs = getFirestore(app); auth = getAuth(app);
-const timer = setTimeout(() => { if (!live) { statusEl.textContent = "Can't reach the sign-up list yet — check your connection."; statusEl.dataset.failed = "1"; render(); } }, 10000);
-onSnapshot(collection(fs, "projects"), snap => {
-const all = snap.docs.map(x => { const v = x.data({serverTimestamps: "estimate"}) || {}; const c = Math.round(Number(v.cap));
-return {id: x.id, title: String(v.title || "Untitled project"), desc: String(v.desc || ""), cap: c >= 1 && c <= 12 ? c : 4, closed: v.closed === true, order: Number(v.order) || 0,
-status: v.status === "archived" ? "archived" : "active", year: String(v.year || ""), outcome: String(v.outcome || ""),
-team: Array.isArray(v.team) ? v.team.map(String) : [], archivedAt: v.archivedAt && v.archivedAt.toMillis ? v.archivedAt.toMillis() : 0}; });
-PROJECTS = all.filter(p => p.status !== "archived").sort((a, b) => (a.order - b.order) || a.title.localeCompare(b.title));
-PAST = all.filter(p => p.status === "archived").sort((a, b) => (b.archivedAt - a.archivedAt) || a.title.localeCompare(b.title));
-projLoaded = true; render();
-}, () => { statusEl.textContent = "Couldn't load the project list. Reload to try again."; });
-onSnapshot(collection(fs, "signups"), snap => {
-signups = snap.docs.map(x => { const v = x.data({serverTimestamps: "estimate"}) || {};
-return {id: x.id, first: String(v.first || v.name || ""), last: String(v.last || ""), name: String(v.name || [v.first, v.last].filter(Boolean).join(" ") || "Unnamed"), project: String(v.project || ""), at: v.at && v.at.toMillis ? v.at.toMillis() : 0}; });
-clearTimeout(timer); live = true; statusEl.textContent = "Live — updates automatically as residents sign up."; delete statusEl.dataset.failed;
-render();
-}, () => { clearTimeout(timer); statusEl.textContent = "Lost connection to the sign-up list. Reload to try again."; statusEl.dataset.failed = "1"; live = false; render(); });
-onAuthStateChanged(auth, u => {
-if (unsubAdmin) { unsubAdmin(); unsubAdmin = null; }
-if (unsubContacts) { unsubContacts(); unsubContacts = null; }
-editor = false; emails = {};
-if (!u) { uid = null; isAnon = true; render(); signInAnonymously(auth).catch(() => { statusEl.textContent = "Couldn't start a session. Reload to try again."; }); return; }
-uid = u.uid; isAnon = u.isAnonymous;
-if (!isAnon) unsubAdmin = onSnapshot(doc(fs, "admins", uid), d => {
-editor = d.exists();
-if (editor && !unsubContacts) unsubContacts = onSnapshot(collection(fs, "contacts"), snap => { emails = {}; snap.docs.forEach(x => { emails[x.id] = String((x.data() || {}).email || ""); }); render(); }, () => {});
-render();
-}, () => { render(); });
-render();
-});
+  const app = initializeApp(firebaseConfig);
+  fs = getFirestore(app); auth = getAuth(app);
+  const timer = setTimeout(() => { if (!live) { statusEl.textContent = "Can't reach the sign-up list yet — check your connection."; statusEl.dataset.failed = "1"; render(); } }, 10000);
+
+  onSnapshot(collection(fs, "projects"), snap => {
+    const all = snap.docs.map(x => { const v = x.data({serverTimestamps: "estimate"}) || {}; const c = Math.round(Number(v.cap));
+      return {id: x.id, title: String(v.title || "Untitled project"), desc: String(v.desc || ""), cap: c >= 1 && c <= 12 ? c : 4, closed: v.closed === true, order: Number(v.order) || 0,
+        status: v.status === "archived" ? "archived" : "active", year: String(v.year || ""), outcome: String(v.outcome || ""),
+        team: Array.isArray(v.team) ? v.team.map(String) : [], archivedAt: v.archivedAt && v.archivedAt.toMillis ? v.archivedAt.toMillis() : 0}; });
+    PROJECTS = all.filter(p => p.status !== "archived").sort((a, b) => (a.order - b.order) || a.title.localeCompare(b.title));
+    PAST = all.filter(p => p.status === "archived").sort((a, b) => (b.archivedAt - a.archivedAt) || a.title.localeCompare(b.title));
+    projLoaded = true; render();
+  }, () => { statusEl.textContent = "Couldn't load the project list. Reload to try again."; });
+
+  onSnapshot(collection(fs, "signups"), snap => {
+    signups = snap.docs.map(x => { const v = x.data({serverTimestamps: "estimate"}) || {};
+      return {id: x.id, first: String(v.first || v.name || ""), last: String(v.last || ""), name: String(v.name || [v.first, v.last].filter(Boolean).join(" ") || "Unnamed"), project: String(v.project || ""), at: v.at && v.at.toMillis ? v.at.toMillis() : 0}; });
+    clearTimeout(timer); live = true; statusEl.textContent = "Live — updates automatically as residents sign up."; delete statusEl.dataset.failed;
+    render();
+  }, () => { clearTimeout(timer); statusEl.textContent = "Lost connection to the sign-up list. Reload to try again."; statusEl.dataset.failed = "1"; live = false; render(); });
+
+  onAuthStateChanged(auth, u => {
+    if (unsubAdmin) { unsubAdmin(); unsubAdmin = null; }
+    if (unsubContacts) { unsubContacts(); unsubContacts = null; }
+    editor = false; emails = {};
+    if (!u) { uid = null; isAnon = true; render(); signInAnonymously(auth).catch(() => { statusEl.textContent = "Couldn't start a session. Reload to try again."; }); return; }
+    uid = u.uid; isAnon = u.isAnonymous;
+    if (!isAnon) unsubAdmin = onSnapshot(doc(fs, "admins", uid), d => {
+      editor = d.exists();
+      if (editor && !unsubContacts) unsubContacts = onSnapshot(collection(fs, "contacts"), snap => { emails = {}; snap.docs.forEach(x => { emails[x.id] = String((x.data() || {}).email || ""); }); render(); }, () => {});
+      render();
+    }, () => { render(); });
+    render();
+  });
 }
 </script>
+
 </body>
 </html>
