@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Griffin Residency QI Projects</title>
+<title>Griffin Residency Program QI Projects</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -30,7 +30,21 @@ button:disabled{cursor:not-allowed;opacity:.5}
 header{background:var(--hd);color:#fff;position:relative;overflow:hidden;padding-bottom:clamp(28px,3.5vw,44px)}
 header::before{content:"";position:absolute;right:-120px;top:-160px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(64,180,226,.35),rgba(64,180,226,0) 70%);pointer-events:none}
 header .in{position:relative;max-width:1240px;margin:0 auto;display:grid;gap:clamp(20px,3vw,40px);grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center}
-.topbar{position:relative;max-width:1240px;margin:calc(-1 * clamp(8px,2vw,28px)) auto 14px;display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:8px 12px;font-size:14px;color:#cdeaf7}
+.topbar{position:relative;max-width:1240px;margin:calc(-1 * clamp(8px,2vw,28px)) auto 18px;display:flex;flex-direction:column;align-items:flex-end;gap:10px;font-size:14px;color:#cdeaf7}
+.orgrow{position:relative;display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;gap:8px 12px}
+#toolsBtn{display:inline-flex;align-items:center;gap:7px}
+#toolsBtn svg{width:17px;height:17px}#toolsBtn .chev{width:15px;height:15px;transition:transform .15s}
+#toolsBtn[aria-expanded=true]{background:#fff;color:#00628a}#toolsBtn[aria-expanded=true] .chev{transform:rotate(180deg)}
+.tools{position:absolute;top:calc(100% + 8px);right:0;z-index:5;width:min(340px,100%);display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px;border-radius:16px;background:#fff;color:#0f2530;box-shadow:0 20px 44px -16px rgba(0,30,50,.55)}
+.tools[hidden]{display:none}
+.tools .tl{grid-column:1/-1;font:600 15px/1.3 Outfit,sans-serif}
+.tools label{display:grid;gap:4px;font-size:13px;font-weight:600;color:#5d6f76}
+.tools select{width:100%;min-height:40px;font-size:15px;padding:0 8px;border-radius:9px;border:1.5px solid #d3e4ec;background:#f4f8fa;color:#0f2530}
+.tbtn{min-height:40px;padding:0 12px;font-size:14px;border-radius:9px;background:#f4f8fa;color:#0f2530;border:1.5px solid #d3e4ec}
+.tbtn.solid{background:#00628a;color:#fff;border-color:#00628a}
+.tbtn:hover{border-color:#0093c8}.tbtn.solid:hover{background:#0077a6}
+@media (prefers-color-scheme:dark){.tools{background:#0e2631;color:#e3eff4}.tools label{color:#9fb4bb}.tools select,.tbtn{background:#0b2029;color:#e3eff4;border-color:#1f4252}.tbtn.solid{background:#3fa9d6;color:#06171f;border-color:#3fa9d6}}
+#rmsg{margin:0;font-size:13px;color:#ffe3a1;text-align:right}#rmsg:empty{display:none}
 .orgb{min-height:38px;padding:0 16px;border-radius:99px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.1);color:#fff;font-size:14px;font-weight:600}
 .orgb:hover{background:rgba(255,255,255,.2)}
 header h1{font-size:clamp(34px,5.2vw,56px);font-weight:600;line-height:1.02}
@@ -61,10 +75,23 @@ header h1 .pre{display:block;font-size:.42em;font-weight:500;color:#9fdcf5;lette
 @media(max-width:760px){header .in{grid-template-columns:minmax(0,1fr)}.steps li{font-size:15px}}
 </style>
 <header class="band">
-  <div class="topbar"><span id="orgState"></span><button class="orgb" id="orgBtn">Organizer sign-in</button></div>
+  <div class="topbar">
+    <div class="orgrow"><span id="orgState"></span>
+      <button class="orgb" id="toolsBtn" aria-expanded="false" aria-controls="tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/></svg><span id="rsub">Sign-up list</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <button class="orgb" id="orgBtn">Organizer sign-in</button>
+      <div class="tools" id="tools" hidden>
+      <span class="tl">Print or download the sign-up list</span>
+      <label><span>Group by</span><select id="rgrp"><option value="project">Project</option><option value="none">No grouping</option></select></label>
+      <label><span>Sort by</span><select id="rsort"><option value="last">Last name</option><option value="first">First name</option><option value="project">Project</option><option value="time">Sign-up order</option></select></label>
+      <button class="tbtn solid" id="rprint">Print list</button>
+      <button class="tbtn" id="rcsv">Download CSV</button>
+    </div>
+    </div>
+    <p id="rmsg" aria-live="polite"></p>
+  </div>
   <div class="in">
     <div>
-      <h1><span class="pre">Griffin Residency</span> <span class="sr">QI Projects</span>
+      <h1><span class="pre">Griffin Residency Program</span> <span class="sr">QI Projects</span>
         <svg class="wordart" viewBox="0 0 600 132" aria-hidden="true">
           <defs><linearGradient id="qtail" gradientUnits="userSpaceOnUse" x1="44" y1="0" x2="592" y2="0">
             <stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#40b4e2"/><stop offset=".62" stop-color="#6bbe4a"/><stop offset="1" stop-color="#ffc843"/></linearGradient></defs>
@@ -203,23 +230,10 @@ th{text-align:left;font-size:13px;color:var(--soft);font-weight:600;border-botto
 td{border-bottom:1px solid var(--line);padding:10px 10px 10px 0;overflow-wrap:anywhere}
 td.e{color:var(--soft)}
 .none{color:var(--soft);font-style:italic;font-size:14px;margin:4px 0 0}
-#rmsg{font-size:14px;color:var(--soft);margin:10px 0 0;min-height:1.2em}
+.rsub{margin:4px 0 0;font-size:14px;color:var(--soft)}
+.rcard .rh{margin-bottom:0}
+#rmsg:empty{display:none}
 </style>
-<section class="band roster" id="rosterSec">
-  <div class="rcard">
-    <div class="rh">
-      <h2>Sign-up list</h2>
-      <div class="ctl">
-        <label>Group by<select id="rgrp"><option value="project">Project</option><option value="none">No grouping</option></select></label>
-        <label>Sort by<select id="rsort"><option value="last">Last name</option><option value="first">First name</option><option value="project">Project</option><option value="time">Sign-up order</option></select></label>
-        <button class="pbtn" id="rprint">Print list</button>
-        <button class="sbtn" id="rcsv">Download CSV</button>
-      </div>
-    </div>
-    <div id="roster"></div>
-    <p id="rmsg" aria-live="polite"></p>
-  </div>
-</section>
 
 
 
@@ -342,7 +356,7 @@ function render() {
   $("nCur").textContent = projLoaded ? PROJECTS.length : "–"; $("nPast").textContent = projLoaded ? PAST.length : "–";
   const isPast = tab === "past";
   $("tabCur").setAttribute("aria-selected", String(!isPast)); $("tabPast").setAttribute("aria-selected", String(isPast));
-  grid.hidden = isPast; $("curNote").hidden = isPast; $("rosterSec").hidden = isPast;
+  grid.hidden = isPast; $("curNote").hidden = isPast;
   $("pastGrid").hidden = !isPast; $("pastNote").hidden = !isPast;
 
   renderRoster();
@@ -467,7 +481,7 @@ function renderDialog(m) {
 }
 
 /* ---------- Sign-up list: sort, group, print, CSV ---------- */
-const rgrp = $("rgrp"), rsort = $("rsort"), rosterEl = $("roster"), rmsg = $("rmsg");
+const rgrp = $("rgrp"), rsort = $("rsort"), rmsg = $("rmsg");
 try { const o = JSON.parse(localStorage.getItem("qi-roster") || "{}"); if (o.g === "project" || o.g === "none") rgrp.value = o.g; if (o.s) rsort.value = o.s; } catch (e) {}
 const lastKey = s => (s.last || s.first || s.name).toLowerCase();
 function rosterData() {
@@ -491,8 +505,8 @@ function tableHtml(list, showProject) {
     list.map((x, i) => `<tr><td>${i + 1}</td><td>${esc(x.last)}</td><td>${esc(x.first)}</td>${showProject ? `<td>${esc(x.ptitle)}</td>` : ""}${editor ? `<td class="e">${esc(x.email)}</td>` : ""}</tr>`).join("")}</tbody></table>`;
 }
 function renderRoster() {
-  const d = rosterData();
-  rosterEl.innerHTML = d.groups.map(g => `${g.label ? `<div class="rg">${esc(g.label)}<small>${esc(g.note)}</small></div>` : ""}${tableHtml(g.list, d.showProject)}`).join("") || `<p class="none">No residents signed up yet.</p>`;
+  const n = signups.filter(x => PROJECTS.some(p => p.id === x.project)).length;
+  $("rsub").textContent = `Sign-up list (${n})`;
 }
 [rgrp, rsort].forEach(el => el.addEventListener("change", () => { try { localStorage.setItem("qi-roster", JSON.stringify({g: rgrp.value, s: rsort.value})); } catch (e) {} renderRoster(); }));
 
@@ -502,13 +516,13 @@ $("rprint").addEventListener("click", () => {
   const body = d.groups.map(g => `<section>${g.label ? `<h2>${esc(g.label)} <small>${esc(g.note)}</small></h2>` : ""}${tableHtml(g.list, d.showProject)}</section>`).join("");
   const w = window.open("", "_blank");
   if (!w) { rmsg.textContent = "Your browser blocked the print window. Allow pop-ups for this site and try again."; return; }
-  w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Griffin Residency QI Projects: Sign-Up List</title><style>
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Griffin Residency Program QI Projects: Sign-Up List</title><style>
 body{font:12pt/1.4 "Century Gothic",Montserrat,Arial,sans-serif;color:#111;margin:28px}
 h1{font-size:20pt;margin:0;color:#00628a}.sub{color:#555;margin:4px 0 18px;padding-bottom:10px;border-bottom:4px solid #0093c8}
 h2{font-size:13pt;margin:18px 0 6px;color:#00628a}h2 small{color:#666;font-weight:normal;font-size:10pt}
 section{break-inside:avoid}table{width:100%;border-collapse:collapse}th{text-align:left;font-size:10pt;color:#555;border-bottom:1.5px solid #999;padding:4px 8px 4px 0}
 td{border-bottom:1px solid #ddd;padding:6px 8px 6px 0}.none{color:#777;font-style:italic;font-size:10pt;margin:2px 0}.e{color:#444}
-@page{margin:16mm}</style></head><body><h1>Griffin Residency QI Projects</h1><p style="margin:2px 0 0;font-size:13pt;color:#333">Sign-up list</p>
+@page{margin:16mm}</style></head><body><h1>Griffin Residency Program QI Projects</h1><p style="margin:2px 0 0;font-size:13pt;color:#333">Sign-up list</p>
 <p class="sub">${d.total} residents · ${PROJECTS.length} projects · printed ${esc(today)}</p>${body}</body></html>`);
   w.document.close();
   setTimeout(() => { w.focus(); w.print(); }, 300);
@@ -526,12 +540,12 @@ $("pprint").addEventListener("click", () => {
     list.map(p => `<div class="proj"><h3>${esc(p.title)}${p.tag ? ` <span class="tg">${esc(p.tag)}</span>` : ""}</h3>${p.desc ? `<p>${esc(p.desc)}</p>` : ""}${p.outcome ? `<p><b>Outcome:</b> ${esc(p.outcome)}</p>` : ""}<p><b>Team:</b> ${p.team.length ? p.team.map(esc).join(", ") : "<i>Not recorded</i>"}</p></div>`).join("")}`).join("");
   const w = window.open("", "_blank");
   if (!w) { pm.textContent = "Your browser blocked the print window. Allow pop-ups for this site and try again."; return; }
-  w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Griffin Residency QI Projects: Archive</title><style>
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Griffin Residency Program QI Projects: Archive</title><style>
 body{font:12pt/1.45 "Century Gothic",Montserrat,Arial,sans-serif;color:#111;margin:28px}
 h1{font-size:20pt;margin:0;color:#00628a}.sub{color:#555;margin:4px 0 14px;padding-bottom:10px;border-bottom:4px solid #0093c8}
 h2{font-size:14pt;margin:20px 0 4px;color:#00628a;border-bottom:1.5px solid #bbb;padding-bottom:3px}h2 small{color:#666;font-weight:normal;font-size:10pt}
 .proj{break-inside:avoid;padding:8px 0 6px;border-bottom:1px solid #ddd}h3{font-size:12pt;margin:0 0 3px}.tg{font-size:9pt;font-weight:normal;color:#00628a;border:1px solid #9cc;border-radius:9px;padding:0 6px;margin-left:4px}p{margin:2px 0}
-@page{margin:16mm}</style></head><body><h1>Griffin Residency QI Projects</h1><p style="margin:2px 0 0;font-size:13pt;color:#333">Archived projects</p>
+@page{margin:16mm}</style></head><body><h1>Griffin Residency Program QI Projects</h1><p style="margin:2px 0 0;font-size:13pt;color:#333">Archived projects</p>
 <p class="sub">${PAST.length} ${PAST.length === 1 ? "project" : "projects"} · printed ${esc(today)}</p>${body}</body></html>`);
   w.document.close();
   setTimeout(() => { w.focus(); w.print(); }, 300);
@@ -740,6 +754,14 @@ dlg.addEventListener("submit", async e => {
 });
 
 /* ---------- Start ---------- */
+// Sign-up list menu: opens on click, closes on outside click or Escape.
+{
+  const tb = $("toolsBtn"), panel = $("tools");
+  const setOpen = on => { panel.hidden = !on; tb.setAttribute("aria-expanded", String(on)); };
+  tb.addEventListener("click", e => { e.stopPropagation(); setOpen(panel.hidden); });
+  document.addEventListener("click", e => { if (!panel.hidden && !panel.contains(e.target) && e.target !== tb) setOpen(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !panel.hidden) { setOpen(false); tb.focus(); } });
+}
 // Word art: stretch the Q's tail so the underline ends exactly under the last letter.
 const fitWordart = () => {
   const sv = document.querySelector(".wordart"); if (!sv) return;
