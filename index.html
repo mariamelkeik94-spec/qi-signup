@@ -4,19 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Griffin Residency Program QI Projects</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: calm, clinical, trustworthy — a residency program notice board.
    IDEA: the paper sign-up roster pinned outside the chief residents' office: each project a sheet with four numbered lines.
    PICTURE: the six rosters themselves, seats filling line by line.
-   COLOUR and TYPE: Griffin Health palette — Pantone 639 blue band with the brand gradient stripe, teal-green seats, orange for "last spot"; Outfit (geometric, close to Century Gothic) for headings, Figtree for text.
+   COLOUR and TYPE: Griffin Health palette — Pantone 639 blue band with the brand gradient stripe, teal-green seats, orange for "last spot"; Helvetica throughout.
    LAYOUT: teal header with your status, then a 3/2/1-column grid of roster sheets. */
 :root{color-scheme:light dark;--bg:#eef6fa;--ink:#0f2530;--soft:#6a6956;--sheet:#ffffff;--line:#d3e4ec;--teal:#00628a;--teal2:#00866b;--coral:#c9620c;--hd:linear-gradient(135deg,#00628a,#0093c8);--shadow:rgba(0,98,138,.45);--brand:linear-gradient(90deg,#0093c8,#40b4e2,#009879,#6bbe4a,#ffc843,#f78d2a)}
 @media (prefers-color-scheme:dark){:root{--bg:#06171f;--ink:#e3eff4;--soft:#b3b19a;--sheet:#0e2631;--line:#1f4252;--teal2:#3fc6a6;--coral:#f9a352;--hd:linear-gradient(135deg,#022c3e,#00557a);--shadow:rgba(0,0,0,.6)}}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,"Century Gothic",system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:Outfit,"Century Gothic",sans-serif;font-weight:600;letter-spacing:-.015em;line-height:1.1;text-wrap:balance;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:600;letter-spacing:-.015em;line-height:1.1;text-wrap:balance;margin:0}
 button{font:inherit;cursor:pointer;min-height:44px;border-radius:10px;border:0;padding:0 18px;font-weight:600}
 button:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 button:disabled{cursor:not-allowed;opacity:.5}
@@ -37,7 +35,7 @@ header .in{position:relative;max-width:1240px;margin:0 auto;display:grid;gap:cla
 #toolsBtn[aria-expanded=true]{background:#fff;color:#00628a}#toolsBtn[aria-expanded=true] .chev{transform:rotate(180deg)}
 .tools{position:absolute;top:calc(100% + 8px);right:0;z-index:5;width:min(340px,100%);display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px;border-radius:16px;background:#fff;color:#0f2530;box-shadow:0 20px 44px -16px rgba(0,30,50,.55)}
 .tools[hidden]{display:none}
-.tools .tl{grid-column:1/-1;font:600 15px/1.3 Outfit,sans-serif}
+.tools .tl{grid-column:1/-1;font:600 15px/1.3 "Helvetica Neue",Helvetica,Arial,sans-serif}
 .tools label{display:grid;gap:4px;font-size:13px;font-weight:600;color:#5d6f76}
 .tools select{width:100%;min-height:40px;font-size:15px;padding:0 8px;border-radius:9px;border:1.5px solid #d3e4ec;background:#f4f8fa;color:#0f2530}
 .tbtn{min-height:40px;padding:0 12px;font-size:14px;border-radius:9px;background:#f4f8fa;color:#0f2530;border:1.5px solid #d3e4ec}
@@ -65,7 +63,7 @@ header h1 .pre{display:block;font-size:.42em;font-weight:500;color:#9fdcf5;lette
 .me .lbl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:600;color:#5d6f76}
 .me .pill{font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;background:#eef3f5;color:#5d6f76}
 .me.on .pill{background:#e0f4ee;color:#00745c}
-.me .main{display:block;margin-top:3px;font:600 19px/1.25 Outfit,sans-serif}
+.me .main{display:block;margin-top:3px;font:600 19px/1.25 "Helvetica Neue",Helvetica,Arial,sans-serif}
 .me .sub{display:block;font-size:14px;color:#5d6f76;margin-top:2px}
 .me .sub:empty{display:none}
 .me .hint{display:flex;gap:10px;align-items:flex-start;margin:0;padding:12px 20px 14px;background:#f4f8fa;border-top:1px solid #e3ecf0;font-size:13.5px;line-height:1.45;color:#4c5e65}
@@ -97,10 +95,10 @@ header h1 .pre{display:block;font-size:.42em;font-weight:500;color:#9fdcf5;lette
             <stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#40b4e2"/><stop offset=".62" stop-color="#6bbe4a"/><stop offset="1" stop-color="#ffc843"/></linearGradient></defs>
           <ellipse cx="40" cy="62" rx="29" ry="32" fill="none" stroke="#fff" stroke-width="11"/>
           <path class="tail" d="M49 76 L67 100 Q80 118 104 118 L588 118" fill="none" stroke="url(#qtail)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-          <text x="86" y="93" font-family="Outfit, 'Century Gothic', sans-serif" font-weight="600" font-size="86" fill="#fff">I Projects</text>
+          <text x="86" y="93" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="600" font-size="86" fill="#fff">I Projects</text>
         </svg></h1>
       <ul class="steps">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>Choose only one quality-improvement project.</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>Choose only one QI project.</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>Spots are first come, first served.</li>
       </ul>
     </div>
@@ -516,7 +514,7 @@ $("rprint").addEventListener("click", () => {
   const w = window.open("", "_blank");
   if (!w) { rmsg.textContent = "Your browser blocked the print window. Allow pop-ups for this site and try again."; return; }
   w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Griffin Residency Program QI Projects: Sign-Up List</title><style>
-body{font:12pt/1.4 "Century Gothic",Montserrat,Arial,sans-serif;color:#111;margin:28px}
+body{font:12pt/1.4 "Helvetica Neue",Helvetica,Arial,sans-serif;color:#111;margin:28px}
 h1{font-size:20pt;margin:0;color:#00628a}.sub{color:#555;margin:4px 0 18px;padding-bottom:10px;border-bottom:4px solid #0093c8}
 h2{font-size:13pt;margin:18px 0 6px;color:#00628a}h2 small{color:#666;font-weight:normal;font-size:10pt}
 section{break-inside:avoid}table{width:100%;border-collapse:collapse}th{text-align:left;font-size:10pt;color:#555;border-bottom:1.5px solid #999;padding:4px 8px 4px 0}
@@ -540,7 +538,7 @@ $("pprint").addEventListener("click", () => {
   const w = window.open("", "_blank");
   if (!w) { pm.textContent = "Your browser blocked the print window. Allow pop-ups for this site and try again."; return; }
   w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Griffin Residency Program QI Projects: Archive</title><style>
-body{font:12pt/1.45 "Century Gothic",Montserrat,Arial,sans-serif;color:#111;margin:28px}
+body{font:12pt/1.45 "Helvetica Neue",Helvetica,Arial,sans-serif;color:#111;margin:28px}
 h1{font-size:20pt;margin:0;color:#00628a}.sub{color:#555;margin:4px 0 14px;padding-bottom:10px;border-bottom:4px solid #0093c8}
 h2{font-size:14pt;margin:20px 0 4px;color:#00628a;border-bottom:1.5px solid #bbb;padding-bottom:3px}h2 small{color:#666;font-weight:normal;font-size:10pt}
 .proj{break-inside:avoid;padding:8px 0 6px;border-bottom:1px solid #ddd}h3{font-size:12pt;margin:0 0 3px}.tg{font-size:9pt;font-weight:normal;color:#00628a;border:1px solid #9cc;border-radius:9px;padding:0 6px;margin-left:4px}p{margin:2px 0}
