@@ -29,12 +29,16 @@ button:disabled{cursor:not-allowed;opacity:.5}
 <style>
 header{background:var(--hd);color:#fff;position:relative;overflow:hidden;padding-bottom:clamp(28px,3.5vw,44px)}
 header::before{content:"";position:absolute;right:-120px;top:-160px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(64,180,226,.35),rgba(64,180,226,0) 70%);pointer-events:none}
-header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--brand)}
 header .in{position:relative;max-width:1240px;margin:0 auto;display:grid;gap:clamp(20px,3vw,40px);grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center}
 .topbar{position:relative;max-width:1240px;margin:calc(-1 * clamp(8px,2vw,28px)) auto 14px;display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:8px 12px;font-size:14px;color:#cdeaf7}
 .orgb{min-height:38px;padding:0 16px;border-radius:99px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.1);color:#fff;font-size:14px;font-weight:600}
 .orgb:hover{background:rgba(255,255,255,.2)}
 header h1{font-size:clamp(34px,5.2vw,56px);font-weight:600;line-height:1.02}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wordart{display:block;height:clamp(72px,9.5vw,118px);width:auto;max-width:100%;overflow:visible}
+.wordart .tail{stroke-dasharray:var(--L,640);stroke-dashoffset:var(--L,640);animation:qtail 1.3s .25s cubic-bezier(.3,.7,.2,1) forwards}
+@keyframes qtail{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.wordart .tail{stroke-dashoffset:0}}
 header h1 .pre{display:block;font-size:.42em;font-weight:500;color:#9fdcf5;letter-spacing:0;margin-bottom:6px}
 .steps{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px}
 .steps li{display:flex;align-items:center;gap:12px;font-size:16px;color:#eaf6fb}
@@ -60,7 +64,14 @@ header h1 .pre{display:block;font-size:.42em;font-weight:500;color:#9fdcf5;lette
   <div class="topbar"><span id="orgState"></span><button class="orgb" id="orgBtn">Organizer sign-in</button></div>
   <div class="in">
     <div>
-      <h1><span class="pre">Griffin Residency</span> QI Projects</h1>
+      <h1><span class="pre">Griffin Residency</span> <span class="sr">QI Projects</span>
+        <svg class="wordart" viewBox="0 0 600 132" aria-hidden="true">
+          <defs><linearGradient id="qtail" gradientUnits="userSpaceOnUse" x1="44" y1="0" x2="592" y2="0">
+            <stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#40b4e2"/><stop offset=".62" stop-color="#6bbe4a"/><stop offset="1" stop-color="#ffc843"/></linearGradient></defs>
+          <ellipse cx="40" cy="62" rx="29" ry="32" fill="none" stroke="#fff" stroke-width="11"/>
+          <path class="tail" d="M49 76 L67 100 Q80 118 104 118 L588 118" fill="none" stroke="url(#qtail)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="86" y="93" font-family="Outfit, 'Century Gothic', sans-serif" font-weight="600" font-size="86" fill="#fff">I Projects</text>
+        </svg></h1>
       <ul class="steps">
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>Choose only one quality-improvement project.</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>Spots are first come, first served.</li>
@@ -729,6 +740,20 @@ dlg.addEventListener("submit", async e => {
 });
 
 /* ---------- Start ---------- */
+// Word art: stretch the Q's tail so the underline ends exactly under the last letter.
+const fitWordart = () => {
+  const sv = document.querySelector(".wordart"); if (!sv) return;
+  const t = sv.querySelector("text"), pth = sv.querySelector(".tail");
+  let w = 0; try { w = t.getComputedTextLength(); } catch (e) {}
+  if (!w) return;
+  const end = Math.round(86 + w);
+  pth.setAttribute("d", `M49 76 L67 100 Q80 118 104 118 L${end} 118`);
+  sv.setAttribute("viewBox", `0 0 ${end + 8} 132`);
+  const g = sv.querySelector("#qtail"); if (g) g.setAttribute("x2", end);
+  pth.style.setProperty("--L", Math.ceil(pth.getTotalLength()));
+};
+fitWordart();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitWordart);
 window.addEventListener("hashchange", () => { tab = location.hash === "#past" ? "past" : "current"; render(); });
 render();
 if (String(firebaseConfig.apiKey).startsWith("PASTE")) {
