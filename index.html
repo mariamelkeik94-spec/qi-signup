@@ -73,7 +73,7 @@ main{max-width:1240px;margin:0 auto}
 .dlg{position:fixed;inset:0;background:rgba(0,40,58,.55);display:grid;place-items:center;padding:16px;z-index:10}
 .dlg .box{background:var(--sheet);color:var(--ink);border-radius:16px;padding:22px;width:min(420px,100%);box-shadow:0 20px 60px -20px rgba(0,0,0,.6)}
 .dlg h2{font-size:22px;margin-bottom:4px}.dlg p{margin:0 0 14px;color:var(--soft);font-size:15px}
-.sheet{background:var(--sheet);border:1px solid var(--line);border-top:4px solid #0093c8;color:var(--ink);border-radius:16px;padding:20px 20px 18px;display:flex;flex-direction:column;gap:12px;height:100%;box-shadow:0 1px 0 var(--line),0 8px 24px -18px var(--shadow)}
+.sheet{background:var(--sheet);border:1px solid var(--line);color:var(--ink);border-radius:16px;padding:20px 20px 18px;display:flex;flex-direction:column;gap:12px;height:100%;box-shadow:0 1px 0 var(--line),0 8px 24px -18px var(--shadow)}
 .sheet.mine{border-color:var(--teal2);box-shadow:0 0 0 2px var(--teal2)}
 .top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 .num{font-size:13px;color:var(--soft);font-weight:600}
@@ -122,7 +122,6 @@ input{font:inherit;font-size:16px;width:100%;min-height:44px;padding:8px 12px;bo
   .tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:#0093c8}
   @media(max-width:600px){.tabs{gap:0}.tabs button{font-size:15px;padding:0 10px}}
   .tabs .c{display:inline-block;min-width:24px;padding:1px 7px;margin-left:6px;border-radius:99px;background:var(--line);color:var(--ink);font-size:13px}
-  .past{border-top-color:#787762}
   .past .yr{font-size:13px;font-weight:600;color:var(--soft)}
   .past h3{font-size:13px;font-weight:700;color:var(--soft);margin:4px 0 2px}
   .past .outcome{margin:0;font-size:15px}
@@ -232,7 +231,7 @@ const PRE = Date.UTC(2026, 0, 1); // pre-assigned residents get times before thi
 
 let fs = null, auth = null, uid = null, isAnon = true, editor = false, live = false, projLoaded = false;
 let PROJECTS = [], PAST = [], signups = [], emails = {};   // PROJECTS = current (active) projects only
-let tab = location.hash === "#past" ? "past" : "current", archId = null, peId = null, delId = null;
+let tab = location.hash === "#past" ? "past" : "current", archId = null, peId = null, delId = null, addPastOpen = false;
 const MAXCAP = 12;
 const DEFAULT_TAGS = ["Internal Medicine", "Preventive Medicine", "Other"];
 const allTags = () => [...new Set([...DEFAULT_TAGS, ...[...PROJECTS, ...PAST].map(p => p.tag).filter(Boolean)])];
@@ -242,6 +241,7 @@ const tagChip = t => t ? `<span class="tag ${tagClass(t)}">${esc(t)}</span>` : "
 const tagField = (id, cur) => `<label for="${id}">Tag</label>
   <select id="${id}" name="${id}" data-tagsel="${id}">${allTags().map(t => `<option${t === cur ? " selected" : ""}>${esc(t)}</option>`).join("")}<option value="__new">New tag…</option></select>
   <input id="${id}n" name="${id}n" maxlength="40" placeholder="Type a new tag" hidden>`;
+const teamList = v => String(v || "").split(/[\n,;]+/).map(x => x.trim().replace(/\s+/g, " ")).filter(Boolean).slice(0, 30);
 const readTag = (f, id) => { const v = f[id].value; return v === "__new" ? f[id + "n"].value.trim().replace(/\s+/g, " ") : v; };
 const academicYear = () => { const d = new Date(), y = d.getFullYear(); return d.getMonth() >= 6 ? `${y}–${y + 1}` : `${y - 1}–${y}`; };
 let openForm = null, addOpen = false, editId = null, loginOpen = false, busy = false, errMsg = {};
@@ -291,13 +291,14 @@ function render() {
     + (editor && projLoaded && !PROJECTS.length && !PAST.length ? `<article class="sheet addcard"><button class="addbtn" data-seed="1"><span>⟳</span>Load starting data<small>Adds the 6 projects and 7 current residents</small></button></article>` : "")
     + (projLoaded && !PROJECTS.length && !editor ? `<p class="note">No projects yet.</p>` : "");
 
-  $("pastGrid").innerHTML = PAST.length ? PAST.map(p => `<article class="sheet past">
+  $("pastGrid").innerHTML = (PAST.length ? PAST.map(p => `<article class="sheet past">
       <div><div class="yr">${esc(p.year || "Completed")}</div><h2>${esc(p.title)}</h2>${tagChip(p.tag)}</div>
       ${p.desc ? `<p class="desc">${esc(p.desc)}</p>` : ""}
       ${p.outcome ? `<div><h3>Outcome</h3><p class="outcome">${esc(p.outcome)}</p></div>` : ""}
       <div><h3>Team</h3>${p.team.length ? `<ul>${p.team.map(n => `<li>${esc(n)}</li>`).join("")}</ul>` : `<p class="none">No team recorded.</p>`}</div>
       ${editor ? `<div class="orgbar" style="margin-top:auto"><button class="ob" data-arch="${esc(p.id)}">Edit details</button><button class="ob" data-restore="${esc(p.id)}">Move back to current</button><button class="ob danger" data-del="${esc(p.id)}">Delete</button></div>` : ""}
-    </article>`).join("") : `<p class="none">No archived projects yet.${editor ? " When a project wraps up, tap “Archive” on its card." : ""}</p>`;
+    </article>`).join("") : (editor ? "" : `<p class="none">No archived projects yet.</p>`))
+    + (editor ? `<article class="sheet addcard"><button class="addbtn" data-addpast="1"><span>+</span>Add an archived project<small>For past projects not run through this site</small></button></article>` : "");
   $("nCur").textContent = projLoaded ? PROJECTS.length : "–"; $("nPast").textContent = projLoaded ? PAST.length : "–";
   const isPast = tab === "past";
   $("tabCur").setAttribute("aria-selected", String(!isPast)); $("tabPast").setAttribute("aria-selected", String(isPast));
@@ -319,7 +320,7 @@ function renderDialog(m) {
   const ap = archId && editor ? ALL.find(x => x.id === archId) : null;
   const pe = peId && editor ? ALL.find(x => x.id === peId) : null;
   const dp = delId && editor ? ALL.find(x => x.id === delId) : null;
-  const want = loginOpen ? "login" : dp ? "d:" + dp.id : pe ? "p:" + pe.id : ap ? "a:" + ap.id : es ? "e:" + es.id : fp && canWrite() && !m ? "s:" + fp.id : addOpen && editor ? "add" : "";
+  const want = loginOpen ? "login" : dp ? "d:" + dp.id : pe ? "p:" + pe.id : ap ? "a:" + ap.id : es ? "e:" + es.id : fp && canWrite() && !m ? "s:" + fp.id : addOpen && editor ? "add" : addPastOpen && editor ? "addpast" : "";
   if ((dlg.dataset.kind || "") !== want) { dlg.dataset.kind = want; dlg.innerHTML = ""; }
   if (!want) return;
   const shell = (title, sub, form) => `<div class="dlg" data-bg="1"><div class="box" role="dialog" aria-modal="true" aria-labelledby="dt"><h2 id="dt"></h2><p id="dsub"></p>${form}</div></div>`;
@@ -378,12 +379,27 @@ function renderDialog(m) {
       dlg.innerHTML = shell("", "", `<form data-kind="arch">
         ${tagField("ag", ap.tag || "Internal Medicine")}
         <label for="ay">Year or period</label><input id="ay" name="ay" maxlength="40" placeholder="e.g. 2025–2026">
+        ${isArch ? `<label for="am">Team (one name per line)</label><textarea id="am" name="am" rows="4" maxlength="1200" style="font:inherit;font-size:16px;width:100%;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)"></textarea>` : ""}
         <label for="ao">Outcome or summary (optional)</label><textarea id="ao" name="ao" maxlength="600" rows="4" style="font:inherit;font-size:16px;width:100%;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)"></textarea>
         ${isArch ? "" : `<small style="color:var(--soft);font-size:13px">${n ? `The ${n === 1 ? "resident" : n + " residents"} on this project will be saved as its team and freed to sign up for a new project. Their emails are not kept — download the CSV first if you need them.` : "No one is signed up, so the team will be empty."}</small>`}
         ${btns(isArch ? "Save" : "Archive")}</form>`);
       $("dt").textContent = isArch ? "Edit archived project" : "Archive project"; $("dsub").textContent = ap.title;
       $("ay").value = ap.year || academicYear(); $("ao").value = ap.outcome || "";
+      if (isArch) $("am").value = ap.team.join("\n");
       $("ay").focus();
+    }
+  } else if (want === "addpast") {
+    if (fresh) {
+      dlg.innerHTML = shell("", "", `<form data-kind="addpast">
+        <label for="xt">Project name</label><input id="xt" name="xt" required maxlength="80">
+        ${tagField("xg", "Internal Medicine")}
+        <label for="xy">Year or period</label><input id="xy" name="xy" maxlength="40" placeholder="e.g. 2024–2025">
+        <label for="xd">Short description (optional)</label><input id="xd" name="xd" maxlength="200">
+        <label for="xo">Outcome or summary (optional)</label><textarea id="xo" name="xo" maxlength="600" rows="3" style="font:inherit;font-size:16px;width:100%;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)"></textarea>
+        <label for="xm">Team (one name per line)</label><textarea id="xm" name="xm" rows="4" maxlength="1200" placeholder="Jane Doe&#10;John Smith" style="font:inherit;font-size:16px;width:100%;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)"></textarea>
+        ${btns("Add to archive")}</form>`);
+      $("dt").textContent = "Add an archived project"; $("dsub").textContent = "Record a past project. It goes straight to the Archived tab and doesn't take sign-ups.";
+      $("xy").value = academicYear(); $("xt").focus();
     }
   } else if (want === "add") {
     if (fresh) {
@@ -407,7 +423,7 @@ function renderDialog(m) {
   }
   $("derr").textContent = errMsg.dlg || "";
   const go = $("dgo"); go.disabled = busy;
-  if (busy) go.textContent = "Working…"; else go.textContent = {login:"Sign in", add:"Add project"}[want] || (dp ? "Delete project" : pe ? "Save" : ap ? (ap.status === "archived" ? "Save" : "Archive") : es ? "Save" : "Confirm");
+  if (busy) go.textContent = "Working…"; else go.textContent = {login:"Sign in", add:"Add project", addpast:"Add to archive"}[want] || (dp ? "Delete project" : pe ? "Save" : ap ? (ap.status === "archived" ? "Save" : "Archive") : es ? "Save" : "Confirm");
 }
 
 /* ---------- Sign-up list: sort, group, print, CSV ---------- */
@@ -551,7 +567,7 @@ async function loadStartingData() {
 }
 
 /* ---------- Events ---------- */
-const closeDlg = () => { if (!busy) { openForm = null; addOpen = false; editId = null; loginOpen = false; archId = null; peId = null; delId = null; errMsg = {}; render(); } };
+const closeDlg = () => { if (!busy) { openForm = null; addOpen = false; addPastOpen = false; editId = null; loginOpen = false; archId = null; peId = null; delId = null; errMsg = {}; render(); } };
 const friendly = e => e && e.code === "permission-denied" ? "That wasn't allowed. If you're signing up, this email may already be registered for a project." : (e && e.message) || "Something went wrong. Please try again.";
 document.addEventListener("change", e => {
   const id = e.target.dataset && e.target.dataset.tagsel; if (!id) return;
@@ -566,6 +582,7 @@ document.addEventListener("click", async e => {
   else if (d.cancel) closeDlg();
   else if (d.ed) { editId = d.ed; errMsg = {}; render(); }
   else if (d.add) { addOpen = true; errMsg = {}; render(); }
+  else if (d.addpast) { addPastOpen = true; errMsg = {}; render(); }
   else if (d.tab) { tab = d.tab; try { history.replaceState(null, "", tab === "past" ? "#past" : location.pathname + location.search); } catch (err) {} render(); }
   else if (d.arch) { archId = d.arch; errMsg = {}; render(); }
   else if (d.pe) { peId = d.pe; errMsg = {}; render(); }
@@ -642,7 +659,7 @@ dlg.addEventListener("submit", async e => {
     if (!tag) return fail("Please choose or type a tag.");
     if (!p) return fail("That project no longer exists.");
     job = async () => {
-      if (p.status === "archived") await updateDoc(doc(fs, "projects", pid), {year, outcome, tag});
+      if (p.status === "archived") await updateDoc(doc(fs, "projects", pid), {year, outcome, tag, team: teamList(f.am.value)});
       else {
         const members = forProject(pid), b = writeBatch(fs);
         b.update(doc(fs, "projects", pid), {status: "archived", year, outcome, tag, team: members.map(x => x.name), archivedAt: serverTimestamp(), count: 0});
@@ -653,6 +670,15 @@ dlg.addEventListener("submit", async e => {
         await b.commit();
       }
       archId = null;
+    };
+  } else if (kind === "addpast") {
+    const title = clean(f.xt.value), tag = readTag(f, "xg"), year = f.xy.value.trim(), desc = f.xd.value.trim(), outcome = f.xo.value.trim(), team = teamList(f.xm.value);
+    if (!title) return fail("Please enter a project name.");
+    if (!tag) return fail("Please choose or type a tag.");
+    job = async () => {
+      const order = [...PROJECTS, ...PAST].reduce((mx, p) => Math.max(mx, p.order), 0) + 1;
+      await setDoc(doc(collection(fs, "projects")), {title, desc, tag, cap: 4, count: 0, closed: true, order, status: "archived", year, outcome, team, archivedAt: serverTimestamp()});
+      addPastOpen = false;
     };
   } else if (kind === "add") {
     const title = clean(f.pt.value), desc = f.pd.value.trim(), cap = Math.round(Number(f.pc.value)), tag = readTag(f, "pg");
