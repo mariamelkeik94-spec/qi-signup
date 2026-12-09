@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>QI Project Sign-Up</title>
+<title>Griffin Residency QI Projects</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: calm, clinical, trustworthy — a residency program notice board.
    IDEA: the paper sign-up roster pinned outside the chief residents' office: each project a sheet with four numbered lines.
    PICTURE: the six rosters themselves, seats filling line by line.
-   COLOUR and TYPE: Griffin Health palette — Pantone 639 blue band with the brand gradient stripe, teal-green seats, orange for "last spot"; Montserrat standing in for Gotham.
+   COLOUR and TYPE: Griffin Health palette — Pantone 639 blue band with the brand gradient stripe, teal-green seats, orange for "last spot"; Outfit (geometric, close to Century Gothic) for headings, Figtree for text.
    LAYOUT: teal header with your status, then a 3/2/1-column grid of roster sheets. */
 :root{color-scheme:light dark;--bg:#eef6fa;--ink:#0f2530;--soft:#6a6956;--sheet:#ffffff;--line:#d3e4ec;--teal:#00628a;--teal2:#00866b;--coral:#c9620c;--hd:linear-gradient(135deg,#00628a,#0093c8);--shadow:rgba(0,98,138,.45);--brand:linear-gradient(90deg,#0093c8,#40b4e2,#009879,#6bbe4a,#ffc843,#f78d2a)}
 @media (prefers-color-scheme:dark){:root{--bg:#06171f;--ink:#e3eff4;--soft:#b3b19a;--sheet:#0e2631;--line:#1f4252;--teal2:#3fc6a6;--coral:#f9a352;--hd:linear-gradient(135deg,#022c3e,#00557a);--shadow:rgba(0,0,0,.6)}}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,"Century Gothic",system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:Montserrat,"Century Gothic",sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.1;text-wrap:balance;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,"Century Gothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Outfit,"Century Gothic",sans-serif;font-weight:600;letter-spacing:-.015em;line-height:1.1;text-wrap:balance;margin:0}
 button{font:inherit;cursor:pointer;min-height:44px;border-radius:10px;border:0;padding:0 18px;font-weight:600}
 button:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
 button:disabled{cursor:not-allowed;opacity:.5}
@@ -27,25 +27,36 @@ button:disabled{cursor:not-allowed;opacity:.5}
 <body>
 
 <style>
-header{background:var(--hd);color:#fff;position:relative}
-header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--brand)}
-header .in{max-width:1240px;margin:0 auto;display:grid;gap:20px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:end}
-header h1{font-size:clamp(32px,5vw,48px)}
-header p{margin:10px 0 0;color:#dcf1fa;max-width:60ch}
-.me{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:16px 18px}
-.me b{display:block;font-size:13px;color:#ffc843;font-weight:600;margin-bottom:4px}
-.me span{font-size:18px;font-weight:600}
-.me button{margin-top:12px;background:#fff;color:var(--teal)}
-.rules{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:14px;color:#dcf1fa}
-.rules i{font-style:normal;color:#ffc843;font-weight:600}
-@media(max-width:760px){header .in{grid-template-columns:minmax(0,1fr)}}
+header{background:var(--hd);color:#fff;position:relative;overflow:hidden;padding-bottom:clamp(28px,3.5vw,44px)}
+header::before{content:"";position:absolute;right:-120px;top:-160px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(64,180,226,.35),rgba(64,180,226,0) 70%);pointer-events:none}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--brand)}
+header .in{position:relative;max-width:1240px;margin:0 auto;display:grid;gap:clamp(20px,3vw,40px);grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center}
+.topbar{position:relative;max-width:1240px;margin:calc(-1 * clamp(8px,2vw,28px)) auto 14px;display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:8px 12px;font-size:14px;color:#cdeaf7}
+.orgb{min-height:38px;padding:0 16px;border-radius:99px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.1);color:#fff;font-size:14px;font-weight:600}
+.orgb:hover{background:rgba(255,255,255,.2)}
+header h1{font-size:clamp(34px,5.2vw,56px);font-weight:600;line-height:1.02}
+header h1 .pre{display:block;font-size:.42em;font-weight:500;color:#9fdcf5;letter-spacing:0;margin-bottom:6px}
+.steps{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px}
+.steps li{display:flex;align-items:center;gap:12px;font-size:16px;color:#eaf6fb}
+.steps svg{flex:none;width:30px;height:30px;padding:6px;border-radius:9px;background:rgba(255,255,255,.12);color:#ffc843}
+.me{background:#fff;color:#0f2530;border-radius:18px;padding:20px 22px;box-shadow:0 18px 40px -18px rgba(0,30,50,.55)}
+.me b{display:flex;align-items:center;gap:8px;font-size:13px;color:#00628a;font-weight:700;margin-bottom:6px}
+.me b::before{content:"";width:9px;height:9px;border-radius:50%;background:#b9c4c9}
+.me.on b::before{background:#6bbe4a;box-shadow:0 0 0 3px rgba(107,190,74,.25)}
+.me span{display:block;font:600 19px/1.3 Outfit,sans-serif}
+@media (prefers-color-scheme:dark){.me{background:#0e2631;color:#e3eff4}.me b{color:#9fdcf5}}
+@media(max-width:760px){header .in{grid-template-columns:minmax(0,1fr)}.steps li{font-size:15px}}
 </style>
 <header class="band">
+  <div class="topbar"><span id="orgState"></span><button class="orgb" id="orgBtn">Organizer sign-in</button></div>
   <div class="in">
     <div>
-      <h1>QI Project Sign-Up</h1>
-      <p>Choose one quality-improvement project. Spots are first come, first served — once a project’s spots are filled it closes automatically.</p>
-      <div class="rules"><span><i>1</i> project per resident</span><span>Spots per project shown on each card <i>(usually 4)</i></span><span>You can only change your own sign-up</span></div>
+      <h1><span class="pre">Griffin Residency</span> QI Projects</h1>
+      <ul class="steps">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>Choose only one quality-improvement project.</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>Spots are first come, first served.</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="6" y="11" width="12" height="9" rx="2"/><path d="M9 11V8a3 3 0 0 1 6 0v3"/></svg>Once a project’s spots are filled, it closes automatically.</li>
+      </ul>
     </div>
     <div class="me" id="me" aria-live="polite"><b>Your sign-up</b><span id="meText">Connecting…</span></div>
   </div>
@@ -109,6 +120,7 @@ input{font:inherit;font-size:16px;width:100%;min-height:44px;padding:8px 12px;bo
   .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px;border-bottom:2px solid var(--line);overflow:visible}
   .tabs button{flex:none;background:none;border-radius:10px 10px 0 0;color:var(--soft);font-size:16px;padding:0 16px;margin-bottom:-2px;border-bottom:3px solid transparent}
   .tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:#0093c8}
+  @media(max-width:600px){.tabs{gap:0}.tabs button{font-size:15px;padding:0 10px}}
   .tabs .c{display:inline-block;min-width:24px;padding:1px 7px;margin-left:6px;border-radius:99px;background:var(--line);color:var(--ink);font-size:13px}
   .past{border-top-color:#787762}
   .past .yr{font-size:13px;font-weight:600;color:var(--soft)}
@@ -120,6 +132,12 @@ input{font:inherit;font-size:16px;width:100%;min-height:44px;padding:8px 12px;bo
   .pastbar{align-items:center}.pbtns{display:flex;gap:8px;flex-wrap:wrap}
   #pmsg:empty{display:none}
   .orgbar{display:flex;flex-wrap:wrap;gap:6px}
+  .tag{display:inline-block;align-self:flex-start;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;line-height:1.3}
+  .past .tag{margin-top:6px}
+  .hd{display:flex;flex-direction:column;gap:6px}
+  .t-im{background:#e1f2fa;color:#00628a}.t-pm{background:#e0f4ee;color:#00745c}.t-ot{background:#efeee8;color:#5e5d4b}.t-cu{background:#fdeedc;color:#a5520a}
+  @media (prefers-color-scheme:dark){.t-im{background:#0c3a4e;color:#9fdcf5}.t-pm{background:#0b3a31;color:#8fe0c8}.t-ot{background:#33322a;color:#d6d4bd}.t-cu{background:#45300f;color:#ffc98a}}
+  select[data-tagsel]{width:100%}
   .ob{min-height:36px;padding:0 12px;font-size:14px;font-weight:600;border-radius:8px;background:var(--bg);color:var(--ink);border:1px solid var(--line)}
   .ob:hover{border-color:#0093c8}
   .ob.danger,.ob.danger:hover{color:var(--coral);border-color:var(--coral)}
@@ -177,11 +195,7 @@ td.e{color:var(--soft)}
   </div>
 </section>
 
-<style>
-.foot{max-width:1240px;margin:0 auto;padding-top:0;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:14px;color:var(--soft)}
-.foot .lnk{color:var(--soft)}
-</style>
-<footer class="band foot"><span id="orgState"></span><button class="lnk" id="orgBtn">Organizer sign-in</button></footer>
+
 
 <script type="module">
 // ============ Firebase web app config (project: qi-project-sign-up) ============
@@ -213,13 +227,22 @@ const $ = id => document.getElementById(id);
 const grid = $("grid"), dlg = $("dlg"), statusEl = $("status"), meText = $("meText");
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const emailKey = e => encodeURIComponent(e.trim().toLowerCase());
-const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+const EMAIL_RE = /^[^@\s]+@griffinhealth\.org$/;   // Griffin email addresses only
 const PRE = Date.UTC(2026, 0, 1); // pre-assigned residents get times before this
 
 let fs = null, auth = null, uid = null, isAnon = true, editor = false, live = false, projLoaded = false;
 let PROJECTS = [], PAST = [], signups = [], emails = {};   // PROJECTS = current (active) projects only
 let tab = location.hash === "#past" ? "past" : "current", archId = null, peId = null, delId = null;
 const MAXCAP = 12;
+const DEFAULT_TAGS = ["Internal Medicine", "Preventive Medicine", "Other"];
+const allTags = () => [...new Set([...DEFAULT_TAGS, ...[...PROJECTS, ...PAST].map(p => p.tag).filter(Boolean)])];
+const tagClass = t => t === "Internal Medicine" ? "t-im" : t === "Preventive Medicine" ? "t-pm" : t === "Other" ? "t-ot" : "t-cu";
+const tagChip = t => t ? `<span class="tag ${tagClass(t)}">${esc(t)}</span>` : "";
+// Tag picker used in the add / edit / archive dialogs
+const tagField = (id, cur) => `<label for="${id}">Tag</label>
+  <select id="${id}" name="${id}" data-tagsel="${id}">${allTags().map(t => `<option${t === cur ? " selected" : ""}>${esc(t)}</option>`).join("")}<option value="__new">New tag…</option></select>
+  <input id="${id}n" name="${id}n" maxlength="40" placeholder="Type a new tag" hidden>`;
+const readTag = (f, id) => { const v = f[id].value; return v === "__new" ? f[id + "n"].value.trim().replace(/\s+/g, " ") : v; };
 const academicYear = () => { const d = new Date(), y = d.getFullYear(); return d.getMonth() >= 6 ? `${y}–${y + 1}` : `${y - 1}–${y}`; };
 let openForm = null, addOpen = false, editId = null, loginOpen = false, busy = false, errMsg = {};
 let unsubAdmin = null, unsubContacts = null;
@@ -234,6 +257,7 @@ function render() {
   if (!live) meText.textContent = statusEl.dataset.failed ? "Sign-ups unavailable right now" : "Connecting…";
   else if (m) { const p = PROJECTS.find(x => x.id === m.project); meText.textContent = (p ? p.title : "A project") + " — as " + m.name; }
   else meText.textContent = "Not signed up yet — pick a project below";
+  $("me").classList.toggle("on", !!(live && m));
 
   // Projects with open spots first; then closed and complete ones (numbered in the order shown).
   const isOpen = p => !p.closed && forProject(p.id).length < p.cap;
@@ -256,7 +280,7 @@ function render() {
     const leftCls = full || shut ? "full" : left === 1 ? "last" : "";
     return `<article class="sheet${isMine ? " mine" : ""}">
       <div class="top"><div class="num">Project ${i+1} · ${p.cap} ${p.cap === 1 ? "spot" : "spots"}</div><div class="left ${leftCls}">${full ? "Full" : shut ? "Closed" : left}${full || shut ? "" : `<small>${left === 1 ? "spot left" : "spots left"}</small>`}</div></div>
-      <h2>${esc(p.title)}</h2>
+      <div class="hd">${p.tag ? tagChip(p.tag) : `<span class="tag" style="visibility:hidden" aria-hidden="true">–</span>`}<h2>${esc(p.title)}</h2></div>
       ${editor ? `<div class="orgbar" aria-label="Organizer options"><button class="ob" data-pe="${esc(p.id)}">Edit</button><button class="ob" data-arch="${esc(p.id)}">Archive</button><button class="ob danger" data-del="${esc(p.id)}">Delete</button></div>` : ""}
       ${p.desc ? `<p class="desc">${esc(p.desc)}</p>` : ""}
       <ol>${rows.join("")}</ol>
@@ -268,7 +292,7 @@ function render() {
     + (projLoaded && !PROJECTS.length && !editor ? `<p class="note">No projects yet.</p>` : "");
 
   $("pastGrid").innerHTML = PAST.length ? PAST.map(p => `<article class="sheet past">
-      <div><div class="yr">${esc(p.year || "Completed")}</div><h2>${esc(p.title)}</h2></div>
+      <div><div class="yr">${esc(p.year || "Completed")}</div><h2>${esc(p.title)}</h2>${tagChip(p.tag)}</div>
       ${p.desc ? `<p class="desc">${esc(p.desc)}</p>` : ""}
       ${p.outcome ? `<div><h3>Outcome</h3><p class="outcome">${esc(p.outcome)}</p></div>` : ""}
       <div><h3>Team</h3>${p.team.length ? `<ul>${p.team.map(n => `<li>${esc(n)}</li>`).join("")}</ul>` : `<p class="none">No team recorded.</p>`}</div>
@@ -314,7 +338,7 @@ function renderDialog(m) {
       dlg.innerHTML = shell("", "", `<form data-kind="edit">
         <label for="efn">First name</label><input id="efn" name="efn" required maxlength="40">
         <label for="eln">Last name</label><input id="eln" name="eln" maxlength="40">
-        <label for="eem">Email address</label><input id="eem" name="eem" type="email" maxlength="80" inputmode="email" placeholder="name@example.com">${btns("Save")}</form>`);
+        <label for="eem">Griffin email address</label><input id="eem" name="eem" type="email" maxlength="80" inputmode="email" placeholder="name@griffinhealth.org">${btns("Save")}</form>`);
       const pr = PROJECTS.find(x => x.id === es.project);
       $("dt").textContent = "Edit sign-up"; $("dsub").textContent = pr ? pr.title : "";
       $("efn").value = es.first; $("eln").value = es.last;
@@ -339,6 +363,7 @@ function renderDialog(m) {
       dlg.innerHTML = shell("", "", `<form data-kind="pedit">
         <label for="et2">Project name</label><input id="et2" name="et2" required maxlength="80">
         <label for="ed2">Short description (optional)</label><input id="ed2" name="ed2" maxlength="200">
+        ${tagField("eg2", pe.tag || "Internal Medicine")}
         <label for="ec2">Number of spots (residents)</label><input id="ec2" name="ec2" type="number" min="${Math.max(1, n)}" max="${MAXCAP}" inputmode="numeric">
         ${n ? `<small style="color:var(--soft);font-size:13px">${n} already signed up, so the minimum is ${n}.</small>` : ""}
         <label class="chk"><input type="checkbox" id="ex2" name="ex2"> Closed — not taking new residents</label>
@@ -351,6 +376,7 @@ function renderDialog(m) {
     if (fresh) {
       const isArch = ap.status === "archived", n = forProject(ap.id).length;
       dlg.innerHTML = shell("", "", `<form data-kind="arch">
+        ${tagField("ag", ap.tag || "Internal Medicine")}
         <label for="ay">Year or period</label><input id="ay" name="ay" maxlength="40" placeholder="e.g. 2025–2026">
         <label for="ao">Outcome or summary (optional)</label><textarea id="ao" name="ao" maxlength="600" rows="4" style="font:inherit;font-size:16px;width:100%;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)"></textarea>
         ${isArch ? "" : `<small style="color:var(--soft);font-size:13px">${n ? `The ${n === 1 ? "resident" : n + " residents"} on this project will be saved as its team and freed to sign up for a new project. Their emails are not kept — download the CSV first if you need them.` : "No one is signed up, so the team will be empty."}</small>`}
@@ -364,6 +390,7 @@ function renderDialog(m) {
       dlg.innerHTML = shell("", "", `<form data-kind="add">
         <label for="pt">Project name</label><input id="pt" name="pt" required maxlength="80">
         <label for="pd">Short description (optional)</label><input id="pd" name="pd" maxlength="200">
+        ${tagField("pg", "Internal Medicine")}
         <label for="pc">Number of spots (residents)</label><input id="pc" name="pc" type="number" min="1" max="${MAXCAP}" value="4" inputmode="numeric">${btns("Add project")}</form>`);
       $("dt").textContent = "Add a project"; $("dsub").textContent = "It appears on the sign-up page for everyone right away.";
       $("pt").focus();
@@ -372,7 +399,7 @@ function renderDialog(m) {
     dlg.innerHTML = shell("", "", `<form data-kind="signup" data-f="${fp.id}">
       <label for="fn">First name</label><input id="fn" name="fn" required maxlength="40" autocomplete="given-name">
       <label for="ln">Last name</label><input id="ln" name="ln" required maxlength="40" autocomplete="family-name">
-      <label for="em">Email address</label><input id="em" name="em" type="email" required maxlength="80" autocomplete="email" inputmode="email" placeholder="name@example.com">
+      <label for="em">Griffin email address</label><input id="em" name="em" type="email" required maxlength="80" autocomplete="email" inputmode="email" placeholder="name@griffinhealth.org">
       <small style="color:var(--soft);font-size:13px">Only the organizers see your email.</small>${btns("Confirm")}</form>`);
     $("dt").textContent = fp.title; $("dsub").textContent = "Confirm your spot on this project.";
     $("fn").value = saved.fn || ""; $("ln").value = saved.ln || ""; $("em").value = saved.em || "";
@@ -389,7 +416,7 @@ try { const o = JSON.parse(localStorage.getItem("qi-roster") || "{}"); if (o.g =
 const lastKey = s => (s.last || s.first || s.name).toLowerCase();
 function rosterData() {
   const pIndex = Object.fromEntries(PROJECTS.map((p, i) => [p.id, i]));
-  const rows = signups.filter(s => s.project in pIndex).map(s => ({...s, ptitle: PROJECTS[pIndex[s.project]].title, pi: pIndex[s.project], email: editor ? (emails[s.id] || "") : ""}));
+  const rows = signups.filter(s => s.project in pIndex).map(s => ({...s, ptitle: PROJECTS[pIndex[s.project]].title, ptag: PROJECTS[pIndex[s.project]].tag, pi: pIndex[s.project], email: editor ? (emails[s.id] || "") : ""}));
   const cmp = {
     last: (a, b) => lastKey(a).localeCompare(lastKey(b)) || a.first.localeCompare(b.first),
     first: (a, b) => a.first.toLowerCase().localeCompare(b.first.toLowerCase()) || lastKey(a).localeCompare(lastKey(b)),
@@ -398,7 +425,7 @@ function rosterData() {
   }[rsort.value];
   rows.sort(cmp);
   const g = rgrp.value, groups = [];
-  if (g === "project") PROJECTS.forEach(p => { const list = rows.filter(x => x.project === p.id); groups.push({label: p.title, note: `${list.length} of ${p.cap}`, list}); });
+  if (g === "project") PROJECTS.forEach(p => { const list = rows.filter(x => x.project === p.id); groups.push({label: p.title, note: `${p.tag ? p.tag + " · " : ""}${list.length} of ${p.cap}`, list}); });
   else groups.push({label: "", note: "", list: rows});
   return {groups, total: rows.length, showProject: g !== "project"};
 }
@@ -419,13 +446,13 @@ $("rprint").addEventListener("click", () => {
   const body = d.groups.map(g => `<section>${g.label ? `<h2>${esc(g.label)} <small>${esc(g.note)}</small></h2>` : ""}${tableHtml(g.list, d.showProject)}</section>`).join("");
   const w = window.open("", "_blank");
   if (!w) { rmsg.textContent = "Your browser blocked the print window. Allow pop-ups for this site and try again."; return; }
-  w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>QI Project Sign-Up List</title><style>
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Griffin Residency QI Projects: Sign-Up List</title><style>
 body{font:12pt/1.4 "Century Gothic",Montserrat,Arial,sans-serif;color:#111;margin:28px}
 h1{font-size:20pt;margin:0;color:#00628a}.sub{color:#555;margin:4px 0 18px;padding-bottom:10px;border-bottom:4px solid #0093c8}
 h2{font-size:13pt;margin:18px 0 6px;color:#00628a}h2 small{color:#666;font-weight:normal;font-size:10pt}
 section{break-inside:avoid}table{width:100%;border-collapse:collapse}th{text-align:left;font-size:10pt;color:#555;border-bottom:1.5px solid #999;padding:4px 8px 4px 0}
 td{border-bottom:1px solid #ddd;padding:6px 8px 6px 0}.none{color:#777;font-style:italic;font-size:10pt;margin:2px 0}.e{color:#444}
-@page{margin:16mm}</style></head><body><h1>QI Project Sign-Up List</h1>
+@page{margin:16mm}</style></head><body><h1>Griffin Residency QI Projects</h1><p style="margin:2px 0 0;font-size:13pt;color:#333">Sign-up list</p>
 <p class="sub">${d.total} residents · ${PROJECTS.length} projects · printed ${esc(today)}</p>${body}</body></html>`);
   w.document.close();
   setTimeout(() => { w.focus(); w.print(); }, 300);
@@ -440,15 +467,15 @@ $("pprint").addEventListener("click", () => {
   if (!PAST.length) { pm.textContent = "There are no archived projects to print yet."; return; }
   const today = new Date().toLocaleDateString("en-US", {year: "numeric", month: "long", day: "numeric"});
   const body = pastGroups().map(([yr, list]) => `<h2>${esc(yr)} <small>${list.length} ${list.length === 1 ? "project" : "projects"}</small></h2>${
-    list.map(p => `<div class="proj"><h3>${esc(p.title)}</h3>${p.desc ? `<p>${esc(p.desc)}</p>` : ""}${p.outcome ? `<p><b>Outcome:</b> ${esc(p.outcome)}</p>` : ""}<p><b>Team:</b> ${p.team.length ? p.team.map(esc).join(", ") : "<i>Not recorded</i>"}</p></div>`).join("")}`).join("");
+    list.map(p => `<div class="proj"><h3>${esc(p.title)}${p.tag ? ` <span class="tg">${esc(p.tag)}</span>` : ""}</h3>${p.desc ? `<p>${esc(p.desc)}</p>` : ""}${p.outcome ? `<p><b>Outcome:</b> ${esc(p.outcome)}</p>` : ""}<p><b>Team:</b> ${p.team.length ? p.team.map(esc).join(", ") : "<i>Not recorded</i>"}</p></div>`).join("")}`).join("");
   const w = window.open("", "_blank");
   if (!w) { pm.textContent = "Your browser blocked the print window. Allow pop-ups for this site and try again."; return; }
-  w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Archived QI Projects</title><style>
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Griffin Residency QI Projects: Archive</title><style>
 body{font:12pt/1.45 "Century Gothic",Montserrat,Arial,sans-serif;color:#111;margin:28px}
 h1{font-size:20pt;margin:0;color:#00628a}.sub{color:#555;margin:4px 0 14px;padding-bottom:10px;border-bottom:4px solid #0093c8}
 h2{font-size:14pt;margin:20px 0 4px;color:#00628a;border-bottom:1.5px solid #bbb;padding-bottom:3px}h2 small{color:#666;font-weight:normal;font-size:10pt}
-.proj{break-inside:avoid;padding:8px 0 6px;border-bottom:1px solid #ddd}h3{font-size:12pt;margin:0 0 3px}p{margin:2px 0}
-@page{margin:16mm}</style></head><body><h1>Archived QI Projects</h1>
+.proj{break-inside:avoid;padding:8px 0 6px;border-bottom:1px solid #ddd}h3{font-size:12pt;margin:0 0 3px}.tg{font-size:9pt;font-weight:normal;color:#00628a;border:1px solid #9cc;border-radius:9px;padding:0 6px;margin-left:4px}p{margin:2px 0}
+@page{margin:16mm}</style></head><body><h1>Griffin Residency QI Projects</h1><p style="margin:2px 0 0;font-size:13pt;color:#333">Archived projects</p>
 <p class="sub">${PAST.length} ${PAST.length === 1 ? "project" : "projects"} · printed ${esc(today)}</p>${body}</body></html>`);
   w.document.close();
   setTimeout(() => { w.focus(); w.print(); }, 300);
@@ -457,8 +484,8 @@ $("pcsv").addEventListener("click", () => {
   const pm = $("pmsg"); pm.textContent = "";
   if (!PAST.length) { pm.textContent = "There are no archived projects to download yet."; return; }
   const q = v => `"${String(v).replace(/"/g, '""')}"`;
-  const lines = [["Year", "Project", "Description", "Outcome", "Team"].map(q).join(",")];
-  pastGroups().forEach(([yr, list]) => list.forEach(p => lines.push([p.year, p.title, p.desc, p.outcome, p.team.join("; ")].map(q).join(","))));
+  const lines = [["Year", "Project", "Tag", "Description", "Outcome", "Team"].map(q).join(",")];
+  pastGroups().forEach(([yr, list]) => list.forEach(p => lines.push([p.year, p.title, p.tag, p.desc, p.outcome, p.team.join("; ")].map(q).join(","))));
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob(["\ufeff" + lines.join("\r\n")], {type: "text/csv"}));
   a.download = "Archived QI projects.csv"; document.body.appendChild(a); a.click(); a.remove();
@@ -466,8 +493,8 @@ $("pcsv").addEventListener("click", () => {
 });
 $("rcsv").addEventListener("click", () => {
   const d = rosterData(), q = v => `"${String(v).replace(/"/g, '""')}"`;
-  const lines = [["Project", "Last name", "First name", ...(editor ? ["Email"] : []), "Signed up"].map(q).join(",")];
-  d.groups.forEach(g => g.list.forEach(x => lines.push([x.ptitle, x.last, x.first, ...(editor ? [x.email] : []), x.at > PRE ? new Date(x.at).toLocaleString("en-US") : "Pre-assigned"].map(q).join(","))));
+  const lines = [["Project", "Tag", "Last name", "First name", ...(editor ? ["Email"] : []), "Signed up"].map(q).join(",")];
+  d.groups.forEach(g => g.list.forEach(x => lines.push([x.ptitle, x.ptag, x.last, x.first, ...(editor ? [x.email] : []), x.at > PRE ? new Date(x.at).toLocaleString("en-US") : "Pre-assigned"].map(q).join(","))));
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob(["﻿" + lines.join("\r\n")], {type: "text/csv"}));
   a.download = "QI sign-up list.csv"; document.body.appendChild(a); a.click(); a.remove();
@@ -526,6 +553,10 @@ async function loadStartingData() {
 /* ---------- Events ---------- */
 const closeDlg = () => { if (!busy) { openForm = null; addOpen = false; editId = null; loginOpen = false; archId = null; peId = null; delId = null; errMsg = {}; render(); } };
 const friendly = e => e && e.code === "permission-denied" ? "That wasn't allowed. If you're signing up, this email may already be registered for a project." : (e && e.message) || "Something went wrong. Please try again.";
+document.addEventListener("change", e => {
+  const id = e.target.dataset && e.target.dataset.tagsel; if (!id) return;
+  const box = $(id + "n"); box.hidden = e.target.value !== "__new"; box.required = !box.hidden; if (!box.hidden) box.focus();
+});
 document.addEventListener("keydown", e => { if (e.key === "Escape" && dlg.firstChild) closeDlg(); });
 document.addEventListener("click", async e => {
   if (e.target.dataset && e.target.dataset.bg) { closeDlg(); return; }
@@ -571,13 +602,13 @@ dlg.addEventListener("submit", async e => {
   } else if (kind === "signup") {
     const fn = clean(f.fn.value), ln = clean(f.ln.value), em = f.em.value.trim().toLowerCase();
     if (!fn || !ln) return fail("Please enter your first and last name.");
-    if (!EMAIL_RE.test(em)) return fail("Please enter a valid email address.");
+    if (!EMAIL_RE.test(em)) return fail("Please use your @griffinhealth.org email address.");
     saved = {fn, ln, em}; try { localStorage.setItem("qi-me", JSON.stringify(saved)); } catch (err) {}
     job = async () => { await signUp(f.dataset.f, fn, ln, em); openForm = null; };
   } else if (kind === "edit") {
     const t = editId, fn = clean(f.efn.value), ln = clean(f.eln.value), em = f.eem.value.trim().toLowerCase();
     if (!fn || (!ln && !editor)) return fail("Please enter a first and last name.");
-    if ((em || !editor) && !EMAIL_RE.test(em)) return fail("Please enter a valid email address.");
+    if ((em || !editor) && !EMAIL_RE.test(em)) return fail("Please use your @griffinhealth.org email address.");
     job = async () => {
       await editEntry(t, fn, ln, em);
       if (t === uid) { saved = {fn, ln, em}; try { localStorage.setItem("qi-me", JSON.stringify(saved)); } catch (err) {} }
@@ -591,7 +622,8 @@ dlg.addEventListener("submit", async e => {
     if (!(cap >= 1 && cap <= MAXCAP)) return fail(`Spots must be between 1 and ${MAXCAP}.`);
     if (cap < n) return fail(`${n} residents are already signed up, so spots can't be fewer than ${n}. Remove someone first.`);
     if ([...PROJECTS, ...PAST].some(x => x.id !== pid && x.title.toLowerCase() === title.toLowerCase())) return fail("Another project already has that name.");
-    job = async () => { await updateDoc(doc(fs, "projects", pid), {title, desc, cap, closed}); peId = null; };
+    const tag = readTag(f, "eg2"); if (!tag) return fail("Please choose or type a tag.");
+    job = async () => { await updateDoc(doc(fs, "projects", pid), {title, desc, cap, closed, tag}); peId = null; };
   } else if (kind === "del") {
     const pid = delId;
     job = async () => {
@@ -606,13 +638,14 @@ dlg.addEventListener("submit", async e => {
     };
   } else if (kind === "arch") {
     const pid = archId, p = [...PROJECTS, ...PAST].find(x => x.id === pid);
-    const year = f.ay.value.trim(), outcome = f.ao.value.trim();
+    const year = f.ay.value.trim(), outcome = f.ao.value.trim(), tag = readTag(f, "ag");
+    if (!tag) return fail("Please choose or type a tag.");
     if (!p) return fail("That project no longer exists.");
     job = async () => {
-      if (p.status === "archived") await updateDoc(doc(fs, "projects", pid), {year, outcome});
+      if (p.status === "archived") await updateDoc(doc(fs, "projects", pid), {year, outcome, tag});
       else {
         const members = forProject(pid), b = writeBatch(fs);
-        b.update(doc(fs, "projects", pid), {status: "archived", year, outcome, team: members.map(x => x.name), archivedAt: serverTimestamp(), count: 0});
+        b.update(doc(fs, "projects", pid), {status: "archived", year, outcome, tag, team: members.map(x => x.name), archivedAt: serverTimestamp(), count: 0});
         members.forEach(x => {
           b.delete(doc(fs, "signups", x.id)); b.delete(doc(fs, "contacts", x.id));
           if (emails[x.id]) b.delete(doc(fs, "emails", emailKey(emails[x.id])));
@@ -622,13 +655,14 @@ dlg.addEventListener("submit", async e => {
       archId = null;
     };
   } else if (kind === "add") {
-    const title = clean(f.pt.value), desc = f.pd.value.trim(), cap = Math.round(Number(f.pc.value));
+    const title = clean(f.pt.value), desc = f.pd.value.trim(), cap = Math.round(Number(f.pc.value)), tag = readTag(f, "pg");
+    if (!tag) return fail("Please choose or type a tag.");
     if (!title) return fail("Please enter a project name.");
     if (!(cap >= 1 && cap <= MAXCAP)) return fail(`Spots must be between 1 and ${MAXCAP}.`);
     if (PROJECTS.some(p => p.title.toLowerCase() === title.toLowerCase())) return fail("A project with that name already exists.");
     job = async () => {
       const order = PROJECTS.reduce((mx, p) => Math.max(mx, p.order), 0) + 1;
-      await setDoc(doc(collection(fs, "projects")), {title, desc, cap, closed: false, order, count: 0});
+      await setDoc(doc(collection(fs, "projects")), {title, desc, cap, tag, closed: false, order, count: 0});
       addOpen = false;
     };
   }
@@ -653,7 +687,7 @@ if (String(firebaseConfig.apiKey).startsWith("PASTE")) {
   onSnapshot(collection(fs, "projects"), snap => {
     const all = snap.docs.map(x => { const v = x.data({serverTimestamps: "estimate"}) || {}; const c = Math.round(Number(v.cap));
       return {id: x.id, title: String(v.title || "Untitled project"), desc: String(v.desc || ""), cap: c >= 1 && c <= MAXCAP ? c : 4, closed: v.closed === true, order: Number(v.order) || 0,
-        status: v.status === "archived" ? "archived" : "active", year: String(v.year || ""), outcome: String(v.outcome || ""),
+        tag: String(v.tag || ""), status: v.status === "archived" ? "archived" : "active", year: String(v.year || ""), outcome: String(v.outcome || ""),
         team: Array.isArray(v.team) ? v.team.map(String) : [], archivedAt: v.archivedAt && v.archivedAt.toMillis ? v.archivedAt.toMillis() : 0}; });
     PROJECTS = all.filter(p => p.status !== "archived").sort((a, b) => (a.order - b.order) || a.title.localeCompare(b.title));
     PAST = all.filter(p => p.status === "archived").sort((a, b) => (b.archivedAt - a.archivedAt) || a.title.localeCompare(b.title));
