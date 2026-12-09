@@ -39,12 +39,21 @@ header h1 .pre{display:block;font-size:.42em;font-weight:500;color:#9fdcf5;lette
 .steps{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px}
 .steps li{display:flex;align-items:center;gap:12px;font-size:16px;color:#eaf6fb}
 .steps svg{flex:none;width:30px;height:30px;padding:6px;border-radius:9px;background:rgba(255,255,255,.12);color:#ffc843}
-.me{background:#fff;color:#0f2530;border-radius:18px;padding:20px 22px;box-shadow:0 18px 40px -18px rgba(0,30,50,.55)}
-.me b{display:flex;align-items:center;gap:8px;font-size:13px;color:#00628a;font-weight:700;margin-bottom:6px}
-.me b::before{content:"";width:9px;height:9px;border-radius:50%;background:#b9c4c9}
-.me.on b::before{background:#6bbe4a;box-shadow:0 0 0 3px rgba(107,190,74,.25)}
-.me span{display:block;font:600 19px/1.3 Outfit,sans-serif}
-@media (prefers-color-scheme:dark){.me{background:#0e2631;color:#e3eff4}.me b{color:#9fdcf5}}
+.me{background:#fff;color:#0f2530;border-radius:20px;overflow:hidden;box-shadow:0 18px 40px -18px rgba(0,30,50,.55)}
+.me .mtop{display:flex;align-items:center;gap:14px;padding:18px 20px 16px}
+.me .ic{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:#eef3f5;color:#7b8a90}
+.me .ic svg{width:24px;height:24px}
+.me.on .ic{background:#e0f4ee;color:#00866b}
+.me .lbl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:600;color:#5d6f76}
+.me .pill{font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;background:#eef3f5;color:#5d6f76}
+.me.on .pill{background:#e0f4ee;color:#00745c}
+.me .main{display:block;margin-top:3px;font:600 19px/1.25 Outfit,sans-serif}
+.me .sub{display:block;font-size:14px;color:#5d6f76;margin-top:2px}
+.me .sub:empty{display:none}
+.me .hint{display:flex;gap:10px;align-items:flex-start;margin:0;padding:12px 20px 14px;background:#f4f8fa;border-top:1px solid #e3ecf0;font-size:13.5px;line-height:1.45;color:#4c5e65}
+.me .hint svg{flex:none;width:18px;height:18px;margin-top:1px;color:#0093c8}
+.me .hint:has(span:empty){display:none}
+@media (prefers-color-scheme:dark){.me{background:#0e2631;color:#e3eff4}.me .ic,.me .pill{background:#173845;color:#9fb4bb}.me.on .ic,.me.on .pill{background:#0b3a31;color:#8fe0c8}.me .lbl,.me .sub{color:#9fb4bb}.me .hint{background:#0b2029;border-top-color:#1f4252;color:#b5c7cd}}
 @media(max-width:760px){header .in{grid-template-columns:minmax(0,1fr)}.steps li{font-size:15px}}
 </style>
 <header class="band">
@@ -58,7 +67,14 @@ header h1 .pre{display:block;font-size:.42em;font-weight:500;color:#9fdcf5;lette
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="6" y="11" width="12" height="9" rx="2"/><path d="M9 11V8a3 3 0 0 1 6 0v3"/></svg>Once a project’s spots are filled, it closes automatically.</li>
       </ul>
     </div>
-    <div class="me" id="me" aria-live="polite"><b>Your sign-up</b><span id="meText">Connecting…</span></div>
+    <div class="me" id="me" aria-live="polite">
+      <div class="mtop">
+        <div class="ic" id="meIcon"></div>
+        <div><div class="lbl">Your sign-up <span class="pill" id="mePill">Checking</span></div>
+          <strong class="main" id="meText">Connecting…</strong><span class="sub" id="meSub"></span></div>
+      </div>
+      <p class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span id="meHint"></span></p>
+    </div>
   </div>
 </header>
 
@@ -254,9 +270,22 @@ const canWrite = () => !!uid && live;
 
 function render() {
   const m = mine();
-  if (!live) meText.textContent = statusEl.dataset.failed ? "Sign-ups unavailable right now" : "Connecting…";
-  else if (m) { const p = PROJECTS.find(x => x.id === m.project); meText.textContent = (p ? p.title : "A project") + " — as " + m.name; }
-  else meText.textContent = "Not signed up yet — pick a project below";
+  const meHint = $("meHint"), meSub = $("meSub"), mePill = $("mePill"), meIcon = $("meIcon");
+  const ICON_USER = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>`;
+  const ICON_OK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>`;
+  if (!live) {
+    mePill.textContent = "Checking"; meIcon.innerHTML = ICON_USER; meSub.textContent = ""; meHint.textContent = "";
+    meText.textContent = statusEl.dataset.failed ? "Sign-ups are unavailable right now" : "Connecting…";
+  } else if (m) {
+    const p = PROJECTS.find(x => x.id === m.project);
+    mePill.textContent = "Signed up"; meIcon.innerHTML = ICON_OK;
+    meText.textContent = p ? p.title : "A project"; meSub.textContent = "Signed up as " + m.name;
+    meHint.textContent = "Saved on this browser. You can edit your details or withdraw from here.";
+  } else {
+    mePill.textContent = "Not signed up"; meIcon.innerHTML = ICON_USER; meSub.textContent = "";
+    meText.textContent = "You haven't signed up from this browser";
+    meHint.textContent = "Already signed up on another phone or computer? Your spot is still saved. Look for your name in the projects below. To make changes, use that device or contact an organizer.";
+  }
   $("me").classList.toggle("on", !!(live && m));
 
   // Projects with open spots first; then closed and complete ones (numbered in the order shown).
