@@ -697,7 +697,7 @@ if (String(firebaseConfig.apiKey).startsWith("PASTE")) {
   onSnapshot(collection(fs, "signups"), snap => {
     signups = snap.docs.map(x => { const v = x.data({serverTimestamps: "estimate"}) || {};
       return {id: x.id, first: String(v.first || v.name || ""), last: String(v.last || ""), name: String(v.name || [v.first, v.last].filter(Boolean).join(" ") || "Unnamed"), project: String(v.project || ""), at: v.at && v.at.toMillis ? v.at.toMillis() : 0}; });
-    clearTimeout(timer); live = true; statusEl.textContent = "Live — updates automatically as residents sign up."; delete statusEl.dataset.failed;
+    clearTimeout(timer); live = true; statusEl.textContent = ""; delete statusEl.dataset.failed;
     render();
   }, () => { clearTimeout(timer); statusEl.textContent = "Lost connection to the sign-up list. Reload to try again."; statusEl.dataset.failed = "1"; live = false; render(); });
 
